@@ -171,6 +171,36 @@
   .rleft{display:flex;flex-direction:column}
   .rphoto{flex:1;min-height:220px;margin-top:40px;background:linear-gradient(180deg,transparent 50%,rgba(12,20,17,.6)),url(img/hall-small.jpg) center/cover;border:1px solid var(--line)}
   @media (max-width:900px){.coach-track{grid-auto-columns:82%;gap:16px}.arrows{display:none}.rphoto{display:none}}
+
+  /* мобильная версия: правки после проверки на телефоне */
+  @media (max-width:900px){
+    .mock-note{position:absolute;top:0;left:0;right:0;bottom:auto;border-radius:0;text-align:center;padding:4px 8px;font-size:11px;line-height:16px;z-index:60;color:#ddd;background:#000}
+    header{inset:24px 0 auto;padding:8px 0}
+    .hero{min-height:auto;padding:124px 0 36px}
+    .hero h1{margin:12px 0 14px}
+    .hero .lead{font-size:16px;margin-bottom:24px}
+    .facts{margin-top:36px}
+    .facts div{padding-top:16px}
+    .facts b{font-size:34px}
+    section{padding:52px 0}
+    h2{margin:10px 0 12px}
+    .halls,.coach-track,.gallery,.fgrid{margin-top:28px}
+    .ptable{margin-top:24px}
+    .announce .wrap{gap:18px}
+    .date{padding:14px 10px}.date b{font-size:52px}
+    .coach-body{padding:20px}
+    .cbtns .msg{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+    .cbtns .msg a{white-space:nowrap;padding:10px 6px}
+    .clist{margin:24px 0}
+    .map,.map iframe{min-height:320px}
+
+    .cbtns .msg{display:flex;flex-wrap:wrap}
+    .cbtns .msg a{flex:1 1 92px}
+    .coach .ph{aspect-ratio:4/3}
+    .hero{background:linear-gradient(180deg,rgba(12,20,17,.7),rgba(12,20,17,.82) 40%,rgba(12,20,17,.95)),url(img/hall-big.jpg) center 60%/cover}
+    .hall::after{background:linear-gradient(180deg,rgba(8,14,12,.2) 10%,rgba(8,14,12,.92) 65%)}
+    .f{padding:24px 20px}.f svg{margin-bottom:14px}
+  }
 </style>
 </head>
 <body>

@@ -175,6 +175,30 @@
   .rleft .lead{color:var(--muted-l);font-size:17px;margin-bottom:28px;max-width:420px}
   .rphoto{flex:1;min-height:220px;margin-top:40px;border-radius:22px;background:url(img/hall-small.jpg) center/cover}
   @media (max-width:960px){.coach-track{grid-auto-columns:84%;gap:14px}.arrows{display:none}.rphoto{display:none}}
+
+  /* мобильная версия: правки после проверки на телефоне */
+  @media (max-width:960px){
+    .mock-note{position:absolute;top:0;left:0;right:0;bottom:auto;border-radius:0;text-align:center;padding:4px 8px;font-size:11px;line-height:16px;z-index:60;color:#ddd;background:#000}
+    body{padding-top:24px}
+    section{padding:52px 0}
+    .hero{padding-top:28px}
+    .hero p{font-size:17px;margin:18px 0 26px}
+    .stats{margin-top:36px;padding:28px 0 0}
+    .stats b{font-size:36px}
+    .tabs{margin:20px 0 24px}
+    .hgrid,.coach-track,.fgrid{margin-top:28px}
+    .strip{padding-top:28px}
+    .coach-body{padding:20px}
+    .cbtns .msg{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+    .cbtns .msg a{flex:none;white-space:nowrap;padding:0 6px}
+    .cinfo dl{margin:24px 0 28px}
+    .map,.map iframe{min-height:320px}
+
+    .cbtns .msg{display:flex;flex-wrap:wrap}
+    .cbtns .msg a{flex:1 1 92px}
+    .coach .ph{aspect-ratio:4/3}
+    .f{padding:20px}.f .ic{width:40px;height:40px;margin-bottom:14px}
+  }
 </style>
 </head>
 <body>
