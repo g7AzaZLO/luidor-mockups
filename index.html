@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Луидор — макеты нового сайта</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:16px/1.6 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#0f1513;color:#ece6da;min-height:100vh;padding:56px 20px}
+  .wrap{max-width:880px;margin:0 auto}
+  h1{font-size:34px;line-height:1.2;margin-bottom:12px}
+  p.lead{color:#a8a294;margin-bottom:40px;max-width:640px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  a.card{display:block;text-decoration:none;color:inherit;border:1px solid #2a3531;border-radius:12px;padding:24px;background:#151d1a;transition:.2s}
+  a.card:hover{border-color:#c9a45c;transform:translateY(-2px)}
+  .card b{display:block;font-size:19px;margin-bottom:6px}
+  .card span{color:#a8a294;font-size:14px}
+  .card i{display:block;font-style:normal;color:#c9a45c;font-size:13px;font-weight:600;margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase}
+  .notes{margin-top:40px;border-top:1px solid #2a3531;padding-top:24px;color:#a8a294;font-size:14px}
+  .notes li{margin:0 0 8px 18px}
+  @media (max-width:720px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Бильярдный клуб «Луидор»: макеты нового сайта</h1>
+  <p class="lead">Два варианта оформления главной страницы и пример панели управления, через которую администратор будет менять цены, фото, анонсы и тренеров. Выберите вариант, который больше нравится, или напишите, что взять из каждого.</p>
+  <div class="cards">
+    <a class="card" href="a-classic.html"><i>Вариант A</i><b>Классика</b><span>Тёмно-зелёный фон, латунные акценты, классический шрифт в заголовках.</span></a>
+    <a class="card" href="b-modern.html"><i>Вариант B</i><b>Современный</b><span>Светлый тёплый фон с тёмными блоками, бирюзовый цвет сукна.</span></a>
+    <a class="card" href="admin.html"><i>Админка</i><b>Панель управления</b><span>Как будет выглядеть редактирование цен, анонсов, тренеров и фото.</span></a>
+  </div>
+  <ul class="notes">
+    <li>Тренеры и анонсы турниров в макетах условные, они помечены «пример». На сайте будут настоящие.</li>
+    <li>Фотографии временные, позже заменим на новые.</li>
+    <li>Отзывы и карта подгружаются с Яндекс Карт автоматически.</li>
+    <li>На телефоне макеты тоже открываются, вёрстка подстраивается под экран.</li>
+  </ul>
+</div>
+</body>
+</html>
