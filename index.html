@@ -4,39 +4,507 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Луидор — макеты нового сайта</title>
+<title>Бильярдный клуб «Луидор» — макет сайта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght,FLAR,VOLM@400..700,100,100&family=Manrope:wght@400..700&family=Underdog&family=PT+Serif&display=swap" rel="stylesheet">
 <style>
+  :root{
+    --ink:#121615; --ink-2:#1b201f; --paper:#f3efe7; --paper-2:#e9e3d7;
+    --felt:#14806a; --felt-dark:#0e5a4b; --felt-light:#3fc2a3;
+    --text-d:#f3efe7; --muted-d:#9aa39f; --muted-l:#625f57; --line-l:#d3cbbb; --line-d:#2d3432;
+    --r:6px; --head:84px;
+    --display:Commissioner,Manrope,system-ui,sans-serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font:16px/1.6 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#0f1513;color:#ece6da;min-height:100vh;padding:56px 20px}
-  .wrap{max-width:880px;margin:0 auto}
-  h1{font-size:34px;line-height:1.2;margin-bottom:12px}
-  p.lead{color:#a8a294;margin-bottom:40px;max-width:640px}
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  a.card{display:block;text-decoration:none;color:inherit;border:1px solid #2a3531;border-radius:12px;padding:24px;background:#151d1a;transition:.2s}
-  a.card:hover{border-color:#c9a45c;transform:translateY(-2px)}
-  .card b{display:block;font-size:19px;margin-bottom:6px}
-  .card span{color:#a8a294;font-size:14px}
-  .card i{display:block;font-style:normal;color:#c9a45c;font-size:13px;font-weight:600;margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase}
-  .notes{margin-top:40px;border-top:1px solid #2a3531;padding-top:24px;color:#a8a294;font-size:14px}
-  .notes li{margin:0 0 8px 18px}
-  @media (max-width:720px){.cards{grid-template-columns:1fr}}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--head)}
+  body{background:var(--paper);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  :focus-visible{outline:2px solid var(--felt);outline-offset:3px}
+  .dark :focus-visible,header :focus-visible,dialog :focus-visible{outline-color:var(--felt-light)}
+  .wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+  h1,h2,h3{font-family:var(--display);font-variation-settings:"FLAR" 100,"VOLM" 100;font-weight:500;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+  h2{font-size:clamp(32px,4vw,52px)}
+  section{padding:clamp(64px,8.5vw,120px) 0}
+  .dark{background:var(--ink);color:var(--text-d)}
+  .lead{color:var(--muted-l);font-size:17px;max-width:56ch;margin-top:16px}
+  .num{font-family:var(--display);font-variation-settings:"FLAR" 100,"VOLM" 100;font-weight:500;font-feature-settings:"tnum","lnum"}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 28px;border-radius:var(--r);font-weight:600;font-size:15px;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+  .btn-felt{background:var(--felt);color:#fff}
+  .btn-felt:hover{background:var(--felt-dark)}
+  .btn-line{border:1px solid currentColor}
+  .btn-line:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .dark .btn-line:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+
+  /* шапка */
+  header{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--text-d)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--head);gap:20px}
+  .logo-svg{display:block;height:66px;width:auto}
+  nav{display:flex;gap:26px;font-size:14px;font-weight:500;color:#d5d9d7}
+  nav a{padding:8px 0;background:linear-gradient(var(--felt-light),var(--felt-light)) 0 100%/0 1px no-repeat;transition:background-size .3s var(--ease)}
+  nav a:hover{background-size:100% 1px}
+  .h-cta{display:flex;align-items:center;gap:18px}
+  .hours{font-size:13px;color:var(--muted-d)}
+  .h-cta .btn{height:42px;padding:0 18px;font-size:14px}
+  @media (max-width:1280px){.hours{display:none}}
+
+  /* первый экран */
+  .hero{padding:0;display:grid;grid-template-columns:1fr 1fr;min-height:min(calc(100svh - var(--head)),860px)}
+  .hero-text{display:flex;flex-direction:column;justify-content:center;padding:56px 56px 56px max(24px,calc((100vw - 1240px)/2))}
+  .since{color:var(--muted-d);font-size:15px;margin-bottom:22px}
+  .hero h1{font-size:clamp(40px,4.9vw,74px);line-height:1.03}
+  .hero-text>p:not(.since){font-size:18px;color:#c3cac6;margin:26px 0 36px;max-width:44ch}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-img{position:relative;overflow:hidden;background:#0b0e0d}
+  .hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+  /* свет лампы: при загрузке один раз расходится от плафона вниз по столу */
+  @property --light{syntax:"<percentage>";inherits:false;initial-value:0%}
+  .hero-img::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 100% 90% at 50% 32%,transparent calc(var(--light) - 55%),rgba(8,11,10,.94) var(--light));animation:lamp 1.7s .2s cubic-bezier(.45,0,.5,1) both}
+  @keyframes lamp{0%{--light:12%;opacity:1}99%{opacity:1}100%{--light:152%;opacity:0}}
+
+  .facts{border-top:1px solid var(--line-d);padding:0}
+  .facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+  .facts .wrap>div{padding:30px 24px 32px 0}
+  .facts .wrap>div+div{padding-left:24px;border-left:1px solid var(--line-d)}
+  .facts b{display:block;font-size:34px;line-height:1.1;margin-bottom:6px;white-space:nowrap}
+  .facts span{color:var(--muted-d);font-size:14px;line-height:1.4;display:block}
+
+  /* кадры: фото чуть выше рамки и медленно сдвигается при прокрутке */
+  .shot{display:block;width:100%;overflow:hidden;border-radius:var(--r);background:var(--paper-2);cursor:zoom-in}
+  .shot img{width:100%;height:100%;object-fit:cover}
+  @supports (animation-timeline:view()){
+    @media (prefers-reduced-motion:no-preference){
+      .shot.drift img{height:112%;animation:drift linear both;animation-timeline:view()}
+      .rv{animation:rise var(--ease) both;animation-timeline:view();animation-range:entry 0% entry 60%}
+    }
+  }
+  @keyframes drift{from{transform:translateY(-10.7%)}to{transform:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+  /* залы */
+  .hall{margin-top:clamp(36px,4.5vw,60px)}
+  .hall-cap{display:grid;grid-template-columns:1fr 1fr;gap:8px 32px;margin-top:22px;align-items:baseline}
+  .hall-cap h3{font-size:clamp(24px,2.3vw,30px)}
+  .hall-cap h3 span{color:var(--felt);margin-left:.5em;font-size:.72em;white-space:nowrap}
+  .hall-cap p{color:var(--muted-l);max-width:52ch}
+  .wide{aspect-ratio:16/9}
+  .wide img{object-position:50% 64%}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .pair .shot{aspect-ratio:4/3}
+  .hall.text{border-top:1px solid var(--line-l);padding-top:28px}
+  .hall.text .hall-cap{margin-top:0}
+
+  /* цены */
+  .price-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:stretch}
+  .price-ph{position:relative;border-radius:var(--r);overflow:hidden;min-height:100%}
+  .price-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s var(--ease)}
+  .price-ph img.on{opacity:1}
+  .tabs{display:flex;gap:32px;border-bottom:1px solid var(--line-d);margin-top:32px}
+  .tabs button{color:var(--muted-d);font-weight:600;font-size:16px;padding:14px 0;position:relative;transition:color .2s}
+  .tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--felt-light);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
+  .tabs button[aria-selected=true]{color:#fff}
+  .tabs button[aria-selected=true]::after{transform:none}
+  .pnote{color:var(--muted-d);font-size:14px;margin:18px 0 0}
+  .panels{display:grid}
+  .panel{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s .35s}
+  .panel.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  .pg{padding:26px 0 18px;border-bottom:1px solid var(--line-d)}
+  .pg h3{font-size:21px}
+  .pg .where{color:var(--muted-d);font-size:14px;margin:4px 0 12px}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:5px 0;color:#c9cfcc}
+  .row b{font-size:25px;color:#fff;white-space:nowrap}
+  .extra{display:grid;gap:6px;margin-top:22px;color:#c9cfcc}
+  .extra div{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+  .extra span,.nb{white-space:nowrap}
+  .extra b{color:#fff;font-weight:600;text-align:right}
+
+  /* анонсы */
+  .tint{background:var(--paper-2)}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  .evs{margin-top:40px;border-top:1px solid #cbc2b0}
+  .ev{display:grid;grid-template-columns:170px 1fr auto;gap:32px;align-items:baseline;padding:30px 0;border-bottom:1px solid #cbc2b0}
+  .ev .d{display:flex;align-items:baseline;gap:10px;color:var(--muted-l);font-size:15px}
+  .ev .d b{font-size:52px;line-height:1;color:var(--ink)}
+  .ev h3{font-size:25px;margin-bottom:8px}
+  .ev p,.ev .kind{color:var(--muted-l)}
+  .ev .kind{font-size:14px}
+
+  /* кухня и бар */
+  .club{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+  .club .shot{aspect-ratio:5/4}
+  .club .shot img{object-position:50% 30%}
+  .club dl{margin-top:30px}
+  .club dl div{padding:20px 0;border-top:1px solid var(--line-l)}
+  .club dt{font-weight:700;font-size:17px;margin-bottom:2px}
+  .club dd{color:var(--muted-l)}
+
+  /* фото */
+  .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:max(24px,calc((100vw - 1240px)/2));padding:40px 24px 6px max(24px,calc((100vw - 1240px)/2));scrollbar-width:none}
+  .strip::-webkit-scrollbar,.coach-track::-webkit-scrollbar,.lb-track::-webkit-scrollbar{display:none}
+  .strip .shot{flex:0 0 auto;width:auto;height:min(540px,108vw);aspect-ratio:3/4;scroll-snap-align:start;background:var(--ink-2)}
+  .strip .shot img{transition:transform .8s var(--ease)}
+  .strip .shot:hover img{transform:scale(1.03)}
+  .arrows{display:flex;gap:8px;flex:none}
+  .arrows button{width:48px;height:48px;border-radius:var(--r);border:1px solid currentColor;display:grid;place-items:center;transition:background-color .2s,color .2s}
+  .arrows button:hover{background:var(--ink);color:var(--paper)}
+  .dark .arrows button{border-color:#56605c}
+  .dark .arrows button:hover{background:var(--paper);color:var(--ink)}
+  .arrows svg,.lb-ui svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+  /* просмотр фото */
+  dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#0b0e0d;color:var(--text-d)}
+  dialog[open]{animation:fade .25s}
+  @keyframes fade{from{opacity:0}}
+  .lb-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .lb-track figure{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:64px 12px}
+  .lb-track img{max-width:100%;max-height:calc(100dvh - 128px);object-fit:contain}
+  .lb-ui button{position:absolute;z-index:2;width:48px;height:48px;display:grid;place-items:center;border-radius:var(--r);background:rgba(27,32,31,.8)}
+  .lb-ui button:hover{background:var(--felt-dark)}
+  .lb-close{top:10px;right:12px}
+  .lb-prev{left:12px;top:50%;margin-top:-24px}
+  .lb-next{right:12px;top:50%;margin-top:-24px}
+  .lb-count{position:absolute;left:24px;top:22px;font-size:14px;color:var(--muted-d)}
+
+  /* тренеры */
+  .coach-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:40px}
+  .coach{background:var(--paper);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;scroll-snap-align:start}
+  .coach .ph{aspect-ratio:5/4;background:#d3ddd6;display:grid;place-items:end center}
+  .coach .ph svg{width:50%;fill:#b3c5bb}
+  .coach-body{padding:24px;display:flex;flex-direction:column;flex:1}
+  .coach .role{font-size:14px;color:var(--felt-dark);font-weight:600}
+  .coach h3{font-size:24px;margin:6px 0 10px}
+  .coach p{font-size:15px;color:var(--muted-l)}
+  .coach .skills{color:var(--ink);font-size:14px;margin:12px 0 22px}
+  .cbtns{display:grid;gap:8px;margin-top:auto}
+  .cbtns .call{height:46px}
+  .cbtns .msg{display:flex;flex-wrap:wrap;gap:8px}
+  .cbtns .msg a{flex:1 1 92px;height:42px;border-radius:var(--r);border:1px solid var(--line-l);display:grid;place-items:center;font-size:14px;font-weight:600;transition:border-color .2s,color .2s}
+  .cbtns .msg a:hover{border-color:var(--felt);color:var(--felt-dark)}
+
+  /* отзывы */
+  .reviews{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px)}
+  .rleft{display:flex;flex-direction:column}
+  .rbtns{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 40px}
+  .rleft .shot{flex:1 1 0;min-height:240px}
+  .rleft .shot img{object-position:50% 62%}
+  .ywidget{background:#fff;border-radius:var(--r);border:1px solid var(--line-l);height:660px;overflow:hidden}
+  .ywidget iframe{width:100%;height:100%;border:0;display:block}
+
+  /* контакты */
+  .contacts{padding:0;display:grid;grid-template-columns:1fr 1fr}
+  .cinfo{padding:clamp(56px,7vw,96px) 56px clamp(56px,7vw,96px) max(24px,calc((100vw - 1240px)/2))}
+  .cinfo dl{display:grid;gap:24px;margin:34px 0 38px}
+  .cinfo dt{font-size:14px;color:var(--muted-d);margin-bottom:2px}
+  .cinfo dd{font-size:18px}
+  .cinfo dd.num{font-size:34px;line-height:1.2}
+  .map iframe{display:block;width:100%;height:100%;min-height:460px;border:0}
+  footer{background:var(--ink);color:var(--muted-d);font-size:14px;border-top:1px solid var(--line-d);padding:28px 0}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
+  .mbar{display:none}
+
+  @media (max-width:1080px){nav{gap:18px;font-size:13px}.hero-text{padding-right:36px}}
+  @media (max-width:960px){
+    :root{--head:68px}
+    .wrap{width:calc(100% - 40px)}
+    nav,.h-cta{display:none}
+    .logo-svg{height:54px}
+    .hero,.price-grid,.club,.reviews,.contacts{grid-template-columns:minmax(0,1fr)}
+    .hero{min-height:0}
+    .hero-img{order:-1;height:min(46svh,120vw)}
+    .hero-text{padding:30px 20px 40px}
+    .since{margin-bottom:14px}
+    .hero-text>p:not(.since){font-size:17px;margin:18px 0 26px}
+    .facts .wrap{grid-template-columns:1fr 1fr}
+    .facts .wrap>div,.facts .wrap>div+div{padding:20px 12px 20px 0}
+    .facts .wrap>div:nth-child(even){padding-left:20px}
+    .facts .wrap>div:nth-child(odd){border-left:0}
+    .facts .wrap>div:nth-child(n+3){border-top:1px solid var(--line-d)}
+    .facts b{font-size:28px}
+    .wide{aspect-ratio:4/3}
+    .pair{gap:10px}.pair .shot{aspect-ratio:3/4}
+    .hall-cap{grid-template-columns:minmax(0,1fr);margin-top:16px}
+    .price-ph{min-height:0;aspect-ratio:3/2}
+    .price-ph img{object-position:50% 45%}
+    .tabs{gap:24px;margin-top:22px}.tabs button{font-size:15px}
+    .evs,.coach-track{margin-top:28px}
+    .ev{grid-template-columns:72px minmax(0,1fr);gap:6px 16px;padding:24px 0}
+    .ev .d{display:block;font-size:14px}.ev .d b{display:block;font-size:42px}
+    .ev .kind{grid-column:2}
+    .ev h3{font-size:22px}
+    .club .shot{aspect-ratio:4/3}
+    .strip{padding:28px 20px 4px;scroll-padding-left:20px;gap:10px}
+    .strip .shot{height:104vw;max-height:540px}
+    .coach-track{grid-auto-columns:82vw;gap:12px;margin-right:-20px;padding-right:20px}
+    .arrows{display:none}
+    .rleft .shot{display:none}.rbtns{margin-bottom:0}.ywidget{height:560px}
+    .cinfo{padding:52px 20px}
+    .cinfo dd.num{font-size:29px}
+    .map iframe{min-height:340px}
+    .lb-prev,.lb-next{display:none!important}
+    body{padding-bottom:75px}
+    .mbar{display:flex;gap:10px;position:fixed;inset:auto 0 0;z-index:30;padding:10px 12px 12px;background:var(--paper);border-top:1px solid var(--line-l)}
+    .mbar a{flex:1;height:52px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Бильярдный клуб «Луидор»: макеты нового сайта</h1>
-  <p class="lead">Два варианта оформления главной страницы и пример панели управления, через которую администратор будет менять цены, фото, анонсы и тренеров. Выберите вариант, который больше нравится, или напишите, что взять из каждого.</p>
-  <div class="cards">
-    <a class="card" href="a-classic.html"><i>Вариант A</i><b>Классика</b><span>Тёмно-зелёный фон, латунные акценты, классический шрифт в заголовках.</span></a>
-    <a class="card" href="b-modern.html"><i>Вариант B</i><b>Современный</b><span>Светлый тёплый фон с тёмными блоками, бирюзовый цвет сукна.</span></a>
-    <a class="card" href="admin.html"><i>Админка</i><b>Панель управления</b><span>Как будет выглядеть редактирование цен, анонсов, тренеров и фото.</span></a>
+
+<header>
+  <div class="wrap">
+    <a href="#top" aria-label="На главную"><svg class="logo-svg" viewBox="0 0 616 190" role="img" aria-label="Бильярдный клуб «Луидор»">
+  <defs>
+    <radialGradient id="lg-ball" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#6a6a6a"/><stop offset=".35" stop-color="#1c1c1c"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <linearGradient id="lg-hat" x1="0" x2="1"><stop offset="0" stop-color="#000"/><stop offset=".42" stop-color="#3b3b3b"/><stop offset=".7" stop-color="#121212"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <linearGradient id="lg-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d32b2b"/><stop offset="1" stop-color="#9a1414"/></linearGradient>
+  </defs>
+  <!-- кий: проходит за буквами и за шляпой -->
+  <path d="M14 152 L606 88" stroke="#f4f1ea" stroke-width="5" stroke-linecap="round"/>
+  <!-- надпись над логотипом -->
+  <text x="96" y="42" font-family="'PT Serif', Georgia, serif" font-size="19" letter-spacing="1.5" fill="#f4f1ea">БИЛЬЯРДНЫЙ КЛУБ  ✱  EST. 1997</text>
+  <!-- ЛУИД -->
+  <text x="30" y="174" font-family="'Underdog', serif" font-size="156" fill="url(#lg-red)" stroke="#2a0606" stroke-width="4" paint-order="stroke" textLength="252" lengthAdjust="spacingAndGlyphs">ЛУИД</text>
+  <!-- шар-восьмёрка вместо «О» -->
+  <circle cx="332" cy="124" r="48" fill="url(#lg-ball)"/>
+  <circle cx="322" cy="108" r="17" fill="#f4f1ea"/>
+  <text x="322" y="115.5" font-family="Arial, sans-serif" font-weight="700" font-size="21" text-anchor="middle" fill="#111">8</text>
+  <ellipse cx="310" cy="93" rx="12" ry="5" fill="#fff" opacity=".22" transform="rotate(-32 310 93)"/>
+  <!-- Р -->
+  <text x="386" y="174" font-family="'Underdog', serif" font-size="156" fill="url(#lg-red)" stroke="#2a0606" stroke-width="4" paint-order="stroke" textLength="56" lengthAdjust="spacingAndGlyphs">Р</text>
+  <!-- цилиндр -->
+  <g transform="translate(-26 0) rotate(-7 528 110)">
+    <ellipse cx="528" cy="150" rx="84" ry="15" fill="#0a0a0a"/>
+    <path d="M444 150 Q528 136 612 150" fill="none" stroke="#3a3a3a" stroke-width="1.5"/>
+    <path d="M472 58 L482 148 Q528 158 574 148 L584 58 Z" fill="url(#lg-hat)"/>
+    <path d="M478 116 Q528 126 578 116 L575 141 Q528 151 481 141 Z" fill="#b3161b"/>
+    <path d="M478 116 Q528 126 578 116" fill="none" stroke="#e04848" stroke-width="1" opacity=".6"/>
+    <ellipse cx="528" cy="58" rx="56" ry="10" fill="#202020" stroke="#000" stroke-width="1.5"/>
+  </g>
+</svg></a>
+    <nav><a href="#halls">Залы</a><a href="#prices">Цены</a><a href="#events">Турниры</a><a href="#gallery">Фото</a><a href="#coaches">Обучение</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+    <div class="h-cta"><span class="hours">Ежедневно 11:00–06:00</span><a class="btn btn-felt" href="tel:+74955282341">+7 (495) 528-23-41</a></div>
   </div>
-  <ul class="notes">
-    <li>Тренеры и анонсы турниров в макетах условные, они помечены «пример». На сайте будут настоящие.</li>
-    <li>Фотографии временные, позже заменим на новые.</li>
-    <li>Отзывы и карта подгружаются с Яндекс Карт автоматически.</li>
-    <li>На телефоне макеты тоже открываются, вёрстка подстраивается под экран.</li>
-  </ul>
-</div>
+</header>
+
+<main id="top">
+<section class="hero dark">
+  <div class="hero-text">
+    <p class="since">Бильярдный клуб «Луидор», с 1997 года</p>
+    <h1>Русский бильярд и пул в Реутове</h1>
+    <p>Большой зал, зал для профи и VIP-зона. Кухня и бар. Ежедневно с 11:00 до 06:00.</p>
+    <div class="hero-actions">
+      <a class="btn btn-felt" href="tel:+74955282341">Забронировать стол</a>
+      <a class="btn btn-line" href="#prices">Цены</a>
+    </div>
+  </div>
+  <div class="hero-img"><img src="img/big-symmetry-1080.webp" srcset="img/big-symmetry-640.webp 640w, img/big-symmetry-1080.webp 1080w" sizes="(max-width:960px) 100vw, 50vw" alt="Пирамида на столе для русского бильярда" fetchpriority="high"></div>
+</section>
+
+<section class="facts dark" aria-label="Коротко о клубе">
+  <div class="wrap">
+    <div><b class="num">13</b><span>столов для русского бильярда</span></div>
+    <div><b class="num">2</b><span>стола для американского пула</span></div>
+    <div><b class="num">от 350 ₽</b><span>за час игры на одном столе</span></div>
+    <div><b class="num">до 06:00</b><span>каждый день, без выходных</span></div>
+  </div>
+</section>
+
+<section id="halls">
+  <div class="wrap">
+    <h2>Залы клуба</h2>
+    <div class="hall">
+      <button type="button" class="shot wide drift" data-photo="big-hall" aria-label="Открыть фото: Большой зал: столы для русского бильярда под зелёными лампами"><img src="img/big-hall-1080.webp" srcset="img/big-hall-640.webp 640w, img/big-hall-1080.webp 1080w" sizes="(max-width:960px) 100vw, 1240px" alt="Большой зал: столы для русского бильярда под зелёными лампами" loading="lazy"></button>
+      <div class="hall-cap rv"><h3>Большой зал<span>10 столов</span></h3><p>8 столов для русского бильярда и 2 для американского пула. <span class="nb">TV-зона</span> с проектором.</p></div>
+    </div>
+    <div class="hall">
+      <div class="pair"><button type="button" class="shot drift" data-photo="pro-table-5" aria-label="Открыть фото: Стол № 5 в зале для профи"><img src="img/pro-table-5-1080.webp" srcset="img/pro-table-5-640.webp 640w, img/pro-table-5-1080.webp 1080w" sizes="50vw" alt="Стол № 5 в зале для профи" loading="lazy"></button><button type="button" class="shot drift" data-photo="pro-table-3" aria-label="Открыть фото: Стол № 3 в зале для профи"><img src="img/pro-table-3-1080.webp" srcset="img/pro-table-3-640.webp 640w, img/pro-table-3-1080.webp 1080w" sizes="50vw" alt="Стол № 3 в зале для профи" loading="lazy"></button></div>
+      <div class="hall-cap rv"><h3>Зал для профи<span>4 стола</span></h3><p>Отдельный зал для игроков с опытом, 4 стола для русского бильярда.</p></div>
+    </div>
+    <div class="hall text">
+      <div class="hall-cap rv"><h3>VIP-зона<span>1 стол</span></h3><p>Стол в отдельной зоне, вашей игре никто не помешает.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="prices" class="dark">
+  <div class="wrap price-grid">
+    <div class="price-ph" aria-hidden="true">
+      <img src="img/big-oak-1080.webp" srcset="img/big-oak-640.webp 640w, img/big-oak-1080.webp 1080w" sizes="(max-width:960px) 100vw, 40vw" alt="" class="on" data-t="ru" loading="lazy">
+      <img src="img/big-pool-1080.webp" srcset="img/big-pool-640.webp 640w, img/big-pool-1080.webp 1080w" sizes="(max-width:960px) 100vw, 40vw" alt="" data-t="pool" loading="lazy">
+    </div>
+    <div>
+      <h2>Цены на игру в бильярд</h2>
+      <div class="tabs" role="tablist" aria-label="Вид бильярда">
+        <button type="button" role="tab" id="tab-ru" aria-controls="p-ru" aria-selected="true" data-t="ru">Русский бильярд</button>
+        <button type="button" role="tab" id="tab-pool" aria-controls="p-pool" aria-selected="false" tabindex="-1" data-t="pool">Американский пул</button>
+      </div>
+      <p class="pnote">Стоимость указана за 1 час игры на одном столе.</p>
+      <div class="panels">
+        <div class="panel on" role="tabpanel" id="p-ru" aria-labelledby="tab-ru" data-t="ru">
+          <div class="pg"><h3>Большой зал</h3><p class="where">Столы 9, 10, 12, 14, 15, 16 · 12 футов</p>
+            <div class="row">Пн–Пт, 11:00–17:00<b class="num">400 ₽</b></div>
+            <div class="row">Пн–Пт, 17:00–06:00<b class="num">500 ₽</b></div>
+            <div class="row">Сб, Вс, праздники<b class="num">500 ₽</b></div></div>
+          <div class="pg"><h3>Большой зал</h3><p class="where">Столы 8, 13 · 12 футов</p>
+            <div class="row">Пн–Вс, 11:00–06:00<b class="num">700 ₽</b></div></div>
+          <div class="pg"><h3>Зал для профи</h3><p class="where">12 футов</p>
+            <div class="row">Столы 2, 3, 5 · Пн–Вс и праздники<b class="num">600 ₽</b></div>
+            <div class="row">Стол 4 · Пн–Вс<b class="num">700 ₽</b></div></div>
+          <div class="extra"><div>Прокат кия<b>150 / 300 ₽</b></div><div><span>Пробковый сбор</span><b>при наличии чека на алкоголь</b></div></div>
+        </div>
+        <div class="panel" role="tabpanel" id="p-pool" aria-labelledby="tab-pool" data-t="pool">
+          <div class="pg"><h3>Большой зал</h3><p class="where">Столы 6, 7 · 9 футов</p>
+            <div class="row">Пн–Пт, 11:00–17:00<b class="num">350 ₽</b></div>
+            <div class="row">Пн–Пт, 17:00–06:00<b class="num">450 ₽</b></div>
+            <div class="row">Сб, Вс, праздники<b class="num">450 ₽</b></div></div>
+          <div class="extra"><div>Прокат кия<b>150 / 300 ₽</b></div><div><span>Пробковый сбор</span><b>при наличии чека на алкоголь</b></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="events" class="tint">
+  <div class="wrap">
+    <div class="sec-head"><h2>Турниры и события</h2><a class="btn btn-line" href="#events">Все анонсы</a></div>
+    <div class="evs">
+      <div class="ev rv"><div class="d"><b class="num">19</b>дек, сб</div><div><h3>Турнир по свободной пирамиде</h3><p>Начало в 12:00, регистрация до 11:30. Взнос 1 000 ₽. Запись по телефону.</p></div><span class="kind">Турнир, пример</span></div>
+      <div class="ev rv"><div class="d"><b class="num">31</b>дек, чт</div><div><h3>Новогодняя ночь</h3><p>Работаем до 06:00. Столы на новогоднюю ночь лучше бронировать заранее.</p></div><span class="kind">Событие, пример</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap club">
+    <button type="button" class="shot drift" data-photo="bar" aria-label="Открыть фото: Барная стойка, стойка с киями и телевизор"><img src="img/bar-1080.webp" srcset="img/bar-640.webp 640w, img/bar-1080.webp 1024w" sizes="(max-width:960px) 100vw, 50vw" alt="Барная стойка, стойка с киями и телевизор" loading="lazy"></button>
+    <div>
+      <h2>Кухня, бар, трансляции</h2>
+      <dl>
+        <div><dt>Кухня</dt><dd>Русская, европейская и кавказская кухня. Напитки, пиво и закуски.</dd></div>
+        <div><dt>Пробковый сбор</dt><dd>Можно прийти со своим крепким алкоголем при наличии чека на купленный алкоголь.</dd></div>
+        <div><dt>TV-зона</dt><dd>Проектор для просмотра спортивных мероприятий.</dd></div>
+        <div><dt>Режим работы</dt><dd>Ежедневно с 11:00 до 06:00, без выходных.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="dark" data-scroller>
+  <div class="wrap sec-head"><h2>Интерьер клуба</h2><div class="arrows"><button type="button" data-dir="-1" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button type="button" data-dir="1" aria-label="Вперёд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div></div>
+  <div class="strip" data-track>
+    <button type="button" class="shot" data-photo="big-hall" aria-label="Открыть фото: Большой зал: столы для русского бильярда под зелёными лампами"><img src="img/big-hall-1080.webp" srcset="img/big-hall-640.webp 640w, img/big-hall-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Большой зал: столы для русского бильярда под зелёными лампами" loading="lazy"></button>
+    <button type="button" class="shot" data-photo="big-oak" aria-label="Открыть фото: Стол для русского бильярда из светлого дерева"><img src="img/big-oak-1080.webp" srcset="img/big-oak-640.webp 640w, img/big-oak-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Стол для русского бильярда из светлого дерева" loading="lazy"></button>
+    <button type="button" class="shot" data-photo="bar" aria-label="Открыть фото: Барная стойка, стойка с киями и телевизор"><img src="img/bar-1080.webp" srcset="img/bar-640.webp 640w, img/bar-1080.webp 1024w" sizes="(max-width:960px) 80vw, 405px" alt="Барная стойка, стойка с киями и телевизор" loading="lazy"></button>
+    <button type="button" class="shot" data-photo="pro-table-5" aria-label="Открыть фото: Стол № 5 в зале для профи"><img src="img/pro-table-5-1080.webp" srcset="img/pro-table-5-640.webp 640w, img/pro-table-5-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Стол № 5 в зале для профи" loading="lazy"></button>
+    <button type="button" class="shot" data-photo="big-pool" aria-label="Открыть фото: Столы для американского пула в большом зале"><img src="img/big-pool-1080.webp" srcset="img/big-pool-640.webp 640w, img/big-pool-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Столы для американского пула в большом зале" loading="lazy"></button>
+    <button type="button" class="shot" data-photo="pro-lounge" aria-label="Открыть фото: Столы и светлые кресла в зале"><img src="img/pro-lounge-1080.webp" srcset="img/pro-lounge-640.webp 640w, img/pro-lounge-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Столы и светлые кресла в зале" loading="lazy"></button>
+    <button type="button" class="shot" data-photo="big-symmetry" aria-label="Открыть фото: Пирамида на столе для русского бильярда"><img src="img/big-symmetry-1080.webp" srcset="img/big-symmetry-640.webp 640w, img/big-symmetry-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Пирамида на столе для русского бильярда" loading="lazy"></button>
+    <button type="button" class="shot" data-photo="pro-table-3" aria-label="Открыть фото: Стол № 3 в зале для профи"><img src="img/pro-table-3-1080.webp" srcset="img/pro-table-3-640.webp 640w, img/pro-table-3-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Стол № 3 в зале для профи" loading="lazy"></button>
+  </div>
+</section>
+
+<section id="coaches" class="tint">
+  <div class="wrap" data-scroller>
+    <div class="sec-head"><div><h2>Тренеры клуба</h2><p class="lead">Индивидуальные занятия для начинающих и игроков с опытом. О времени и стоимости занятий договаривайтесь с тренером напрямую.</p></div><div class="arrows"><button type="button" data-dir="-1" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button type="button" data-dir="1" aria-label="Вперёд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div></div>
+    <div class="coach-track" data-track>
+      <article class="coach"><div class="ph"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20"/><path d="M10 100c0-24 18-40 40-40s40 16 40 40z"/></svg></div><div class="coach-body"><span class="role">Русский бильярд · пример</span><h3>Алексей Смирнов</h3><p>Играет с 1995 года, тренирует 12 лет. Занимается с новичками и готовит к турнирам.</p><p class="skills">Мастер спорта, свободная пирамида, комбинированная</p><div class="cbtns"><a class="btn btn-felt call" href="tel:+79000000000">Позвонить</a><div class="msg"><a href="https://t.me/username" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/79000000000" target="_blank" rel="noopener">WhatsApp</a><a href="https://max.ru/" target="_blank" rel="noopener">MAX</a></div></div></div></article>
+      <article class="coach"><div class="ph"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20"/><path d="M10 100c0-24 18-40 40-40s40 16 40 40z"/></svg></div><div class="coach-body"><span class="role">Русский бильярд · пример</span><h3>Ирина Ковалёва</h3><p>Ставит удар и технику с нуля. Занятия для взрослых и детей от 10 лет.</p><p class="skills">КМС, начинающие, дети от 10 лет</p><div class="cbtns"><a class="btn btn-felt call" href="tel:+79000000000">Позвонить</a><div class="msg"><a href="https://t.me/username" target="_blank" rel="noopener">Telegram</a><a href="https://max.ru/" target="_blank" rel="noopener">MAX</a></div></div></div></article>
+      <article class="coach"><div class="ph"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20"/><path d="M10 100c0-24 18-40 40-40s40 16 40 40z"/></svg></div><div class="coach-body"><span class="role">Американский пул · пример</span><h3>Дмитрий Орлов</h3><p>Пул: восьмёрка, девятка, десятка. Разбор ошибок по видео.</p><p class="skills">Призёр областных турниров, любители</p><div class="cbtns"><a class="btn btn-felt call" href="tel:+79000000000">Позвонить</a><div class="msg"><a href="https://wa.me/79000000000" target="_blank" rel="noopener">WhatsApp</a></div></div></div></article>
+      <article class="coach"><div class="ph"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20"/><path d="M10 100c0-24 18-40 40-40s40 16 40 40z"/></svg></div><div class="coach-body"><span class="role">Русский бильярд · пример</span><h3>Сергей Волков</h3><p>Тренирует игроков среднего уровня: тактика, отыгрыш, подготовка к рейтинговым турнирам.</p><p class="skills">КМС, тактика</p><div class="cbtns"><a class="btn btn-felt call" href="tel:+79000000000">Позвонить</a><div class="msg"><a href="https://t.me/username" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/79000000000" target="_blank" rel="noopener">WhatsApp</a></div></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap reviews">
+    <div class="rleft">
+      <h2>Отзывы гостей</h2>
+      <p class="lead">Отзывы о клубе с Яндекс Карт. Оставить свой отзыв можно там же.</p>
+      <div class="rbtns">
+        <a class="btn btn-felt" href="https://yandex.ru/maps/org/luidor/1067853514/reviews/" target="_blank" rel="noopener">Оставить отзыв</a>
+        <a class="btn btn-line" href="https://yandex.ru/maps/org/luidor/1067853514/reviews/" target="_blank" rel="noopener">Все отзывы</a>
+      </div>
+      <button type="button" class="shot" data-photo="pro-lounge" aria-label="Открыть фото: Столы и светлые кресла в зале"><img src="img/pro-lounge-1080.webp" srcset="img/pro-lounge-640.webp 640w, img/pro-lounge-1080.webp 1080w" sizes="40vw" alt="Столы и светлые кресла в зале" loading="lazy"></button>
+    </div>
+    <div class="ywidget"><iframe src="https://yandex.ru/maps-reviews-widget/1067853514?comments" title="Отзывы о клубе «Луидор» на Яндекс Картах" loading="lazy"></iframe></div>
+  </div>
+</section>
+
+<section id="contacts" class="contacts dark">
+  <div class="cinfo">
+    <h2>Как нас найти</h2>
+    <dl>
+      <div><dt>Телефон</dt><dd class="num"><a href="tel:+74955282341">+7 (495) 528-23-41</a></dd></div>
+      <div><dt>Адрес</dt><dd>Московская область, г. Реутов,<br>ул. Ашхабадская, д. 2, этаж 2</dd></div>
+      <div><dt>Режим работы</dt><dd>Ежедневно с 11:00 до 06:00</dd></div>
+    </dl>
+    <a class="btn btn-felt" href="https://yandex.ru/maps/org/luidor/1067853514/" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+  </div>
+  <div class="map"><iframe src="https://yandex.ru/map-widget/v1/?ll=37.862728%2C55.753852&z=17&pt=37.862728%2C55.753852%2Cpm2gnl" title="Бильярдный клуб «Луидор» на карте" loading="lazy" allowfullscreen></iframe></div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 1997–2026 Бильярдный клуб «Луидор», г. Реутов</span><span>luidor-club.ru</span></div></footer>
+
+<div class="mbar"><a class="btn btn-felt" href="tel:+74955282341">Позвонить</a><a class="btn btn-line" href="https://yandex.ru/maps/org/luidor/1067853514/" target="_blank" rel="noopener">Маршрут</a></div>
+
+<dialog id="lb" aria-label="Фото клуба">
+  <div class="lb-track" tabindex="-1"></div>
+  <div class="lb-ui"><span class="lb-count" aria-live="polite"></span>
+    <button type="button" class="lb-prev" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+    <button type="button" class="lb-next" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+    <button type="button" class="lb-close" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+</dialog>
+
+<script>
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+// цены: переключение вида бильярда вместе с фото
+const tabs=$$('.tabs button');
+const pick=t=>{
+  tabs.forEach(b=>{const on=b.dataset.t===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+  $$('.panel,.price-ph img').forEach(e=>e.classList.toggle('on',e.dataset.t===t));
+};
+tabs.forEach((b,i)=>{
+  b.onclick=()=>pick(b.dataset.t);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+1)%tabs.length];n.focus();pick(n.dataset.t)}};
+});
+
+// ленты фото и тренеров
+$$('[data-scroller]').forEach(s=>{
+  const t=s.querySelector('[data-track]');
+  $$('.arrows button',s).forEach(b=>b.onclick=()=>t.scrollBy({left:b.dataset.dir*(t.firstElementChild.offsetWidth+16),behavior:'smooth'}));
+});
+
+// просмотр фото на весь экран
+const lb=document.getElementById('lb'),track=lb.querySelector('.lb-track'),count=lb.querySelector('.lb-count');
+const photos=$$('.strip .shot').map(b=>({id:b.dataset.photo,alt:b.querySelector('img').alt}));
+track.innerHTML=photos.map(p=>'<figure><img src="img/'+p.id+'-1080.webp" alt="'+p.alt+'" loading="lazy"></figure>').join('');
+const cur=()=>Math.round(track.scrollLeft/track.clientWidth);
+const go=(i,smooth)=>track.scrollTo({left:((i+photos.length)%photos.length)*track.clientWidth,behavior:smooth?'smooth':'instant'});
+const label=()=>{const t=(cur()+1)+' из '+photos.length;if(count.textContent!==t)count.textContent=t};
+$$('.shot').forEach(b=>b.onclick=()=>{
+  lb.showModal();document.documentElement.style.overflow='hidden';
+  go(photos.findIndex(p=>p.id===b.dataset.photo));label();
+});
+track.onscroll=label;
+lb.querySelector('.lb-prev').onclick=()=>go(cur()-1,true);
+lb.querySelector('.lb-next').onclick=()=>go(cur()+1,true);
+lb.querySelector('.lb-close').onclick=()=>lb.close();
+lb.onclose=()=>document.documentElement.style.overflow='';
+lb.onkeydown=e=>{
+  const d={ArrowLeft:-1,ArrowRight:1}[e.key];
+  if(d){e.preventDefault();go(cur()+d,true)}
+};
+track.onclick=e=>{if(e.target.tagName!=='IMG')lb.close()};
+</script>
 </body>
 </html>
