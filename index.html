@@ -157,7 +157,7 @@
   .arrows svg,.lb-ui svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
   /* просмотр фото */
-  dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#0b0e0d;color:var(--text-d)}
+  #lb{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#0b0e0d;color:var(--text-d)}
   dialog[open]{animation:fade .25s}
   @keyframes fade{from{opacity:0}}
   .lb-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -169,6 +169,20 @@
   .lb-prev{left:12px;top:50%;margin-top:-24px}
   .lb-next{right:12px;top:50%;margin-top:-24px}
   .lb-count{position:absolute;left:24px;top:22px;font-size:14px;color:var(--muted-d)}
+
+  /* окно с номером телефона */
+  #book{margin:auto;width:min(460px,calc(100vw - 32px));border:0;border-radius:var(--r);background:var(--paper);color:var(--ink);padding:36px 36px 32px}
+  #book::backdrop{background:rgba(8,11,10,.72)}
+  #book h2{font-size:clamp(25px,6.6vw,30px);padding-right:44px}
+  #book p{color:var(--muted-l);margin-top:12px;text-wrap:balance}
+  #book .tel{display:block;font-size:clamp(30px,8.4vw,38px);line-height:1.2;margin:22px 0 26px;white-space:nowrap}
+  #book .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #book .acts .btn{padding:0 12px}
+  #book .x{position:absolute;top:24px;right:20px;width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r)}
+  #book .x:hover{background:var(--paper-2)}
+  #book .x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+  #book :focus-visible{outline-color:var(--felt)}
+  @media (max-width:520px){#book{padding:28px 22px 24px}#book .x{top:16px;right:10px}}
 
   /* тренеры */
   .coach-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:40px}
@@ -301,11 +315,11 @@
     <h1>Русский бильярд и пул в Реутове</h1>
     <p>Большой зал, зал для профи и VIP-зона. Кухня и бар. Ежедневно с 11:00 до 06:00.</p>
     <div class="hero-actions">
-      <a class="btn btn-felt" href="tel:+74955282341">Забронировать стол</a>
+      <a class="btn btn-felt" href="tel:+74955282341" data-book aria-haspopup="dialog">Забронировать стол</a>
       <a class="btn btn-line" href="#prices">Цены</a>
     </div>
   </div>
-  <div class="hero-img"><img src="img/big-hall-1080.webp" srcset="img/big-hall-640.webp 640w, img/big-hall-1080.webp 1080w" sizes="(max-width:960px) 100vw, 50vw" alt="Большой зал: столы для русского бильярда под зелёными лампами" fetchpriority="high"></div>
+  <div class="hero-img"><img src="img/big-hall-1080.webp" srcset="img/big-hall-640.webp 640w, img/big-hall-1080.webp 1080w, img/big-hall-2160.webp 2160w" sizes="(max-width:960px) 100vw, 50vw" alt="Большой зал: столы для русского бильярда под зелёными лампами" fetchpriority="high"></div>
 </section>
 
 <section class="facts dark" aria-label="Коротко о клубе">
@@ -321,7 +335,7 @@
   <div class="wrap">
     <h2>Залы клуба</h2>
     <div class="hall">
-      <button type="button" class="shot wide drift" data-photo="big-pool" aria-label="Открыть фото: Столы для американского пула в большом зале"><img src="img/big-pool-1080.webp" srcset="img/big-pool-640.webp 640w, img/big-pool-1080.webp 1080w" sizes="(max-width:960px) 100vw, 1240px" alt="Столы для американского пула в большом зале" loading="lazy"></button>
+      <button type="button" class="shot wide drift" data-photo="big-pool" aria-label="Открыть фото: Столы для американского пула в большом зале"><img src="img/big-pool-1080.webp" srcset="img/big-pool-640.webp 640w, img/big-pool-1080.webp 1080w, img/big-pool-2160.webp 2160w" sizes="(max-width:960px) 100vw, 1240px" alt="Столы для американского пула в большом зале" loading="lazy"></button>
       <div class="hall-cap rv"><h3>Большой зал<span>10 столов</span></h3><p>8 столов для русского бильярда и 2 для американского пула. <span class="nb">TV-зона</span> с проектором.</p></div>
     </div>
     <div class="hall">
@@ -338,7 +352,7 @@
   <div class="wrap price-grid">
     <div class="price-ph" aria-hidden="true">
       <img src="img/big-symmetry-1080.webp" srcset="img/big-symmetry-640.webp 640w, img/big-symmetry-1080.webp 1080w" sizes="(max-width:960px) 100vw, 40vw" alt="" class="on" data-t="ru" loading="lazy">
-      <img src="img/big-pool-1080.webp" srcset="img/big-pool-640.webp 640w, img/big-pool-1080.webp 1080w" sizes="(max-width:960px) 100vw, 40vw" alt="" data-t="pool" loading="lazy">
+      <img src="img/big-pool-1080.webp" srcset="img/big-pool-640.webp 640w, img/big-pool-1080.webp 1080w, img/big-pool-2160.webp 2160w" sizes="(max-width:960px) 100vw, 40vw" alt="" data-t="pool" loading="lazy">
     </div>
     <div>
       <h2>Цены на игру в бильярд</h2>
@@ -403,11 +417,11 @@
     <button type="button" class="shot" data-photo="big-oak" aria-label="Открыть фото: Стол для русского бильярда из светлого дерева"><img src="img/big-oak-1080.webp" srcset="img/big-oak-640.webp 640w, img/big-oak-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Стол для русского бильярда из светлого дерева" loading="lazy"></button>
     <button type="button" class="shot" data-photo="bar" aria-label="Открыть фото: Барная стойка, стойка с киями и телевизор"><img src="img/bar-1080.webp" srcset="img/bar-640.webp 640w, img/bar-1080.webp 1024w" sizes="(max-width:960px) 80vw, 405px" alt="Барная стойка, стойка с киями и телевизор" loading="lazy"></button>
     <button type="button" class="shot" data-photo="pro-table-5" aria-label="Открыть фото: Стол № 5 в зале для профи"><img src="img/pro-table-5-1080.webp" srcset="img/pro-table-5-640.webp 640w, img/pro-table-5-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Стол № 5 в зале для профи" loading="lazy"></button>
-    <button type="button" class="shot" data-photo="big-hall" aria-label="Открыть фото: Большой зал: столы для русского бильярда под зелёными лампами"><img src="img/big-hall-1080.webp" srcset="img/big-hall-640.webp 640w, img/big-hall-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Большой зал: столы для русского бильярда под зелёными лампами" loading="lazy"></button>
+    <button type="button" class="shot" data-photo="big-hall" aria-label="Открыть фото: Большой зал: столы для русского бильярда под зелёными лампами"><img src="img/big-hall-1080.webp" srcset="img/big-hall-640.webp 640w, img/big-hall-1080.webp 1080w, img/big-hall-2160.webp 2160w" sizes="(max-width:960px) 80vw, 405px" alt="Большой зал: столы для русского бильярда под зелёными лампами" loading="lazy"></button>
     <button type="button" class="shot" data-photo="pro-lounge" aria-label="Открыть фото: Столы и светлые кресла в зале"><img src="img/pro-lounge-1080.webp" srcset="img/pro-lounge-640.webp 640w, img/pro-lounge-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Столы и светлые кресла в зале" loading="lazy"></button>
     <button type="button" class="shot" data-photo="big-symmetry" aria-label="Открыть фото: Пирамида на столе для русского бильярда"><img src="img/big-symmetry-1080.webp" srcset="img/big-symmetry-640.webp 640w, img/big-symmetry-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Пирамида на столе для русского бильярда" loading="lazy"></button>
     <button type="button" class="shot" data-photo="pro-table-3" aria-label="Открыть фото: Стол № 3 в зале для профи"><img src="img/pro-table-3-1080.webp" srcset="img/pro-table-3-640.webp 640w, img/pro-table-3-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Стол № 3 в зале для профи" loading="lazy"></button>
-    <button type="button" class="shot" data-photo="big-pool" aria-label="Открыть фото: Столы для американского пула в большом зале"><img src="img/big-pool-1080.webp" srcset="img/big-pool-640.webp 640w, img/big-pool-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Столы для американского пула в большом зале" loading="lazy"></button>
+    <button type="button" class="shot" data-photo="big-pool" aria-label="Открыть фото: Столы для американского пула в большом зале"><img src="img/big-pool-1080.webp" srcset="img/big-pool-640.webp 640w, img/big-pool-1080.webp 1080w, img/big-pool-2160.webp 2160w" sizes="(max-width:960px) 80vw, 405px" alt="Столы для американского пула в большом зале" loading="lazy"></button>
   </div>
 </section>
 
@@ -456,6 +470,14 @@
 
 <div class="mbar"><a class="btn btn-felt" href="tel:+74955282341">Позвонить</a><a class="btn btn-line" href="https://yandex.ru/maps/org/luidor/1067853514/" target="_blank" rel="noopener">Маршрут</a></div>
 
+<dialog id="book" aria-labelledby="book-h">
+  <h2 id="book-h">Забронировать стол</h2>
+  <p>Бронирование по телефону, ежедневно с 11:00 до 06:00.</p>
+  <a class="num tel" href="tel:+74955282341">+7 (495) 528-23-41</a>
+  <div class="acts"><a class="btn btn-felt" href="tel:+74955282341">Позвонить</a><button type="button" class="btn btn-line" data-copy="+74955282341" aria-live="polite">Скопировать номер</button></div>
+  <button type="button" class="x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</dialog>
+
 <dialog id="lb" aria-label="Фото клуба">
   <div class="lb-track" tabindex="-1"></div>
   <div class="lb-ui"><span class="lb-count" aria-live="polite"></span>
@@ -484,10 +506,17 @@ $$('[data-scroller]').forEach(s=>{
   $$('.arrows button',s).forEach(b=>b.onclick=()=>t.scrollBy({left:b.dataset.dir*(t.firstElementChild.offsetWidth+16),behavior:'smooth'}));
 });
 
+// окно с номером телефона
+const book=document.getElementById('book'),copy=book.querySelector('[data-copy]');
+$$('[data-book]').forEach(a=>a.onclick=e=>{e.preventDefault();copy.textContent='Скопировать номер';book.showModal()});
+book.querySelector('.x').onclick=()=>book.close();
+book.onclick=e=>{if(e.target!==book)return;const r=book.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)book.close()};
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(copy.dataset.copy);copy.textContent='Номер скопирован'}catch{copy.textContent='Не удалось скопировать'}};
+
 // просмотр фото на весь экран
 const lb=document.getElementById('lb'),track=lb.querySelector('.lb-track'),count=lb.querySelector('.lb-count');
-const photos=$$('.strip .shot').map(b=>({id:b.dataset.photo,alt:b.querySelector('img').alt}));
-track.innerHTML=photos.map(p=>'<figure><img src="img/'+p.id+'-1080.webp" alt="'+p.alt+'" loading="lazy"></figure>').join('');
+const photos=$$('.strip .shot').map(b=>({id:b.dataset.photo,alt:b.querySelector('img').alt,set:b.querySelector('img').srcset}));
+track.innerHTML=photos.map(p=>'<figure><img src="img/'+p.id+'-1080.webp" srcset="'+p.set+'" sizes="min(100vw, 75vh)" alt="'+p.alt+'" loading="lazy"></figure>').join('');
 const cur=()=>Math.round(track.scrollLeft/track.clientWidth);
 const go=(i,smooth)=>track.scrollTo({left:((i+photos.length)%photos.length)*track.clientWidth,behavior:smooth?'smooth':'instant'});
 const label=()=>{const t=(cur()+1)+' из '+photos.length;if(count.textContent!==t)count.textContent=t};
