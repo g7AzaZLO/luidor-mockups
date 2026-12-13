@@ -7,262 +7,284 @@
 <title>Бильярдный клуб «Луидор» — макет сайта</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght,FLAR,VOLM@400..700,100,100&family=Manrope:wght@400..700&family=Underdog&family=PT+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Manrope:wght@400..700&family=Underdog&family=PT+Serif&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#121615; --ink-2:#1b201f; --paper:#f3efe7; --paper-2:#e9e3d7;
-    --felt:#14806a; --felt-dark:#0e5a4b; --felt-light:#3fc2a3;
-    --text-d:#f3efe7; --muted-d:#9aa39f; --muted-l:#625f57; --line-l:#d3cbbb; --line-d:#2d3432;
-    --r:6px; --head:84px;
-    --display:Commissioner,Manrope,system-ui,sans-serif;
+    --bg:#091411; --bg-2:#10231e; --bg-3:#17302a;
+    --gold:#ecc88b; --gold-hi:#f6dbac; --cream:#fbf5e9; --text:#cdd5d0; --muted:#9fada6;
+    --line:#2c3e38;
+    --r:8px; --r-ph:12px; --head:96px; --pad:max(24px,calc((100vw - 1424px)/2));
+    --display:"Cormorant Garamond","PT Serif",Georgia,serif;
     --ease:cubic-bezier(.2,.7,.2,1);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   [hidden]{display:none!important}
-  html{scroll-behavior:smooth;scroll-padding-top:var(--head)}
-  body{background:var(--paper);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--head);background:var(--bg);color-scheme:dark}
+  body{background:var(--bg);color:var(--text);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   img{display:block;max-width:100%}
   a{color:inherit;text-decoration:none}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-  :focus-visible{outline:2px solid var(--felt);outline-offset:3px}
-  .dark :focus-visible,header :focus-visible,dialog :focus-visible{outline-color:var(--felt-light)}
-  .wrap{width:min(1240px,100% - 48px);margin-inline:auto}
-  h1,h2,h3{font-family:var(--display);font-variation-settings:"FLAR" 100,"VOLM" 100;font-weight:500;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
-  h2{font-size:clamp(32px,4vw,52px)}
-  section{padding:clamp(64px,8.5vw,120px) 0}
-  .dark{background:var(--ink);color:var(--text-d)}
-  .lead{color:var(--muted-l);font-size:17px;max-width:56ch;margin-top:16px}
-  .num{font-family:var(--display);font-variation-settings:"FLAR" 100,"VOLM" 100;font-weight:500;font-feature-settings:"tnum","lnum"}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .wrap{margin-inline:var(--pad)}
+  h1,h2,h3{font-family:var(--display);font-weight:600;color:var(--cream);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+  h2{font-size:clamp(42px,4.6vw,68px)}
+  section{padding:clamp(64px,7.5vw,116px) 0}
+  .alt{background:var(--bg-2);border-block:1px solid var(--line)}
+  .lead{font-size:17px;max-width:56ch;margin-top:16px}
+  .num{color:var(--cream);font-weight:700;font-feature-settings:"tnum","lnum"}
+  .i{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-  .btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 28px;border-radius:var(--r);font-weight:600;font-size:15px;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
-  .btn-felt{background:var(--felt);color:#fff}
-  .btn-felt:hover{background:var(--felt-dark)}
-  .btn-line{border:1px solid currentColor}
-  .btn-line:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-  .dark .btn-line:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;height:60px;padding:0 32px;border-radius:var(--r);font-weight:600;font-size:17px;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+  .btn-gold{background:var(--gold);color:#14201b}
+  .btn-gold:hover{background:var(--gold-hi)}
+  .btn-line{border:1px solid #64736c;color:var(--cream)}
+  .btn-line:hover{border-color:var(--gold);color:var(--gold)}
+  .more{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font-weight:600;padding:10px 0}
+  .more .i{transition:transform .3s var(--ease)}
+  .more:hover .i{transform:translateX(5px)}
 
   /* шапка */
-  header{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--text-d)}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--head);gap:20px}
-  .logo-svg{display:block;height:66px;width:auto}
-  nav{display:flex;gap:26px;font-size:14px;font-weight:500;color:#d5d9d7}
-  nav a{padding:8px 0;background:linear-gradient(var(--felt-light),var(--felt-light)) 0 100%/0 1px no-repeat;transition:background-size .3s var(--ease)}
+  header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:calc(var(--head) - 1px);gap:24px}
+  .logo-svg{display:block;height:74px;width:auto}
+  nav{display:flex;gap:clamp(18px,2.3vw,38px);font-size:17px;font-weight:500;color:var(--cream)}
+  nav a{padding:8px 0;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat;transition:background-size .3s var(--ease)}
   nav a:hover{background-size:100% 1px}
-  .h-cta{display:flex;align-items:center;gap:18px}
-  .hours{font-size:13px;color:var(--muted-d)}
-  .h-cta .btn{height:42px;padding:0 18px;font-size:14px}
-  @media (max-width:1280px){.hours{display:none}}
+  .h-tel{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;color:var(--cream);white-space:nowrap;transition:color .2s}
+  .h-tel .i{width:20px;height:20px;color:var(--gold)}
+  .h-tel:hover{color:var(--gold)}
 
   /* первый экран */
-  .hero{padding:0;display:grid;grid-template-columns:1fr 1fr;min-height:min(calc(100svh - var(--head)),860px)}
-  .hero-text{display:flex;flex-direction:column;justify-content:center;padding:56px 56px 56px max(24px,calc((100vw - 1240px)/2))}
-  .since{color:var(--muted-d);font-size:15px;margin-bottom:22px}
-  .hero h1{font-size:clamp(40px,4.9vw,74px);line-height:1.03}
-  .hero-text>p:not(.since){font-size:18px;color:#c3cac6;margin:26px 0 36px;max-width:44ch}
-  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-  .hero-img{position:relative;overflow:hidden;background:#0b0e0d}
-  .hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;transform:scale(1.16);transform-origin:100% 50%}
-  /* свет лампы: при загрузке один раз расходится от плафона вниз по столу */
+  .hero{position:relative;padding:0;overflow:hidden;min-height:min(calc(100svh - var(--head)),760px);display:flex;align-items:center}
+  .slides{position:absolute;inset:0 0 0 auto;width:min(70vw,1360px)}
+  .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s var(--ease)}
+  .slides img.on{opacity:1}
+  .slides::after{content:"";position:absolute;inset:0;background:
+    linear-gradient(90deg,var(--bg) 0,rgba(9,20,17,.86) 18%,rgba(9,20,17,.5) 38%,transparent 64%),
+    linear-gradient(0deg,rgba(9,20,17,.75) 0,transparent 34%),
+    linear-gradient(180deg,rgba(9,20,17,.5) 0,transparent 30%)}
+  /* свет лампы: при загрузке один раз расходится от плафонов */
   @property --light{syntax:"<percentage>";inherits:false;initial-value:0%}
-  .hero-img::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 100% 90% at 72% 34%,transparent calc(var(--light) - 55%),rgba(8,11,10,.94) var(--light));animation:lamp 1.7s .2s cubic-bezier(.45,0,.5,1) both}
+  .slides::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(ellipse 100% 100% at 70% 32%,transparent calc(var(--light) - 55%),rgba(9,20,17,.95) var(--light));animation:lamp 1.7s .2s cubic-bezier(.45,0,.5,1) both}
   @keyframes lamp{0%{--light:12%;opacity:1}99%{opacity:1}100%{--light:162%;opacity:0}}
+  .hero-text{position:relative;z-index:2;margin-inline:var(--pad);padding:64px 0 72px;width:min(720px,100%)}
+  .since{display:flex;align-items:center;gap:16px;color:var(--gold);font-size:16px;font-weight:600;letter-spacing:.13em;text-transform:uppercase}
+  .since::before{content:"";width:46px;height:1px;background:currentColor;flex:none}
+  .hero h1{font-size:clamp(52px,6.6vw,106px);line-height:1.02;margin:26px 0 22px}
+  .hero h1 em{color:var(--gold);font-style:italic;font-weight:500}
+  .hero h1 span{white-space:nowrap}
+  .hero-text>p:not(.since){font-size:21px;line-height:1.7;color:#e3e8e4}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:46px}
+  .hero-actions .btn{height:68px;font-size:18px}
+  .hero-actions .btn-line{background:rgba(9,20,17,.45)}
+  .pager{position:absolute;z-index:3;right:var(--pad);bottom:56px;display:flex;align-items:center;gap:14px;font-size:14px;font-weight:700;color:var(--cream);font-feature-settings:"tnum"}
+  .pager .all{color:#aab5af}
+  .pager .bar{width:130px;height:2px;background:rgba(255,255,255,.28)}
+  .pager .bar i{display:block;height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.25);transition:transform .6s var(--ease)}
+  .round{width:46px;height:46px;border-radius:50%;border:1px solid #a9b4ae;display:grid;place-items:center;color:var(--cream);transition:border-color .2s,color .2s,background-color .2s}
+  .round:hover{border-color:var(--gold);color:var(--gold)}
+  .pager .round{background:rgba(9,20,17,.4)}
+  .pager .all+.round{margin-left:10px}
+  .round .i{width:21px;height:21px}
 
-  .facts{border-top:1px solid var(--line-d);padding:0}
-  .facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
-  .facts .wrap>div{padding:30px 24px 32px 0}
-  .facts .wrap>div+div{padding-left:24px;border-left:1px solid var(--line-d)}
-  .facts b{display:block;font-size:34px;line-height:1.1;margin-bottom:6px;white-space:nowrap}
-  .facts span{color:var(--muted-d);font-size:14px;line-height:1.4;display:block}
+  .facts{padding:0}
+  .facts .wrap{display:grid;grid-template-columns:auto auto auto auto;justify-content:space-between}
+  .facts .wrap>div{display:flex;align-items:center;gap:28px;padding:0 0 0 clamp(20px,4.6vw,76px);margin:52px 0;min-height:68px;border-left:1px solid #3d4c48}
+  .facts .wrap>div:first-child{border:0;padding-left:4px}
+  .facts .i{width:50px;height:50px;color:var(--gold);stroke-width:1.15}
+  .facts b{display:block;font-size:26px;line-height:1.25;white-space:nowrap}
+  .facts span{color:#b7c2bc;font-size:16px;line-height:1.4;display:block}
 
   /* кадры: фото чуть выше рамки и медленно сдвигается при прокрутке */
-  .shot{display:block;width:100%;overflow:hidden;border-radius:var(--r);background:var(--paper-2);cursor:zoom-in}
+  .shot{display:block;width:100%;overflow:hidden;border-radius:var(--r-ph);background:var(--bg-3);cursor:zoom-in}
   .shot img{width:100%;height:100%;object-fit:cover}
   @supports (animation-timeline:view()){
     @media (prefers-reduced-motion:no-preference){
-      .shot.drift img{height:112%;animation:drift linear both;animation-timeline:view()}
+      .shot.drift img{height:110%;animation:drift linear both;animation-timeline:view()}
       .rv{animation:rise var(--ease) both;animation-timeline:view();animation-range:entry 0% entry 60%}
     }
   }
-  @keyframes drift{from{transform:translateY(-10.7%)}to{transform:none}}
+  @keyframes drift{from{transform:translateY(-9%)}to{transform:none}}
   @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 
   /* залы */
-  .hall{margin-top:clamp(36px,4.5vw,60px)}
-  .hall-cap{display:grid;grid-template-columns:1fr 1fr;gap:8px 32px;margin-top:22px;align-items:baseline}
-  .hall-cap h3{font-size:clamp(24px,2.3vw,30px)}
-  .hall-cap h3 span{color:var(--felt);margin-left:.5em;font-size:.72em;white-space:nowrap}
-  .hall-cap p{color:var(--muted-l);max-width:52ch}
-  .wide{aspect-ratio:16/9}
-  .wide img{object-position:50% 68%}
-  .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .pair .shot{aspect-ratio:4/3}
-  .hall.text{border-top:1px solid var(--line-l);padding-top:28px}
-  .hall.text .hall-cap{margin-top:0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 32px;flex-wrap:wrap}
+  .halls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:36px}
+  .halls .shot{aspect-ratio:449/325}
+  .hall-t{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:24px 0 12px}
+  .hall-t h3{font-size:clamp(32px,2.7vw,42px)}
+  .hall-t span{color:var(--gold);font-weight:600;font-size:15px;white-space:nowrap}
 
   /* цены */
-  .price-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:stretch}
-  .price-ph{position:relative;border-radius:var(--r);overflow:hidden;min-height:100%}
+  .price-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:stretch}
+  .price-ph{position:relative;border-radius:var(--r-ph);overflow:hidden;min-height:100%}
   .price-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s var(--ease)}
   .price-ph img.on{opacity:1}
-  .tabs{display:flex;gap:32px;border-bottom:1px solid var(--line-d);margin-top:32px}
-  .tabs button{color:var(--muted-d);font-weight:600;font-size:16px;padding:14px 0;position:relative;transition:color .2s}
-  .tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--felt-light);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
-  .tabs button[aria-selected=true]{color:#fff}
+  .tabs{display:flex;gap:32px;border-bottom:1px solid var(--line);margin-top:30px}
+  .tabs button{color:var(--muted);font-weight:600;font-size:17px;padding:14px 0;position:relative;transition:color .2s}
+  .tabs button:hover{color:var(--cream)}
+  .tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
+  .tabs button[aria-selected=true]{color:var(--gold)}
   .tabs button[aria-selected=true]::after{transform:none}
-  .pnote{color:var(--muted-d);font-size:14px;margin:18px 0 0}
+  .pnote{color:var(--muted);font-size:15px;margin:18px 0 0}
   .panels{display:grid}
   .panel{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s .35s}
   .panel.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-  .pg{padding:26px 0 18px;border-bottom:1px solid var(--line-d)}
-  .pg h3{font-size:21px}
-  .pg .where{color:var(--muted-d);font-size:14px;margin:4px 0 12px}
-  .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:5px 0;color:#c9cfcc}
-  .row b{font-size:25px;color:#fff;white-space:nowrap}
-  .extra{display:grid;gap:6px;margin-top:22px;color:#c9cfcc}
+  .pg{padding:24px 0 18px;border-bottom:1px solid var(--line)}
+  .pg h3{font-size:30px}
+  .pg .where{color:var(--muted);font-size:15px;margin:4px 0 10px}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:5px 0}
+  .row b{font-size:23px;white-space:nowrap}
+  .extra{display:grid;gap:8px;margin-top:22px}
   .extra div{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+  .extra b{color:var(--cream);font-weight:600;text-align:right}
   .extra span,.nb{white-space:nowrap}
-  .extra b{color:#fff;font-weight:600;text-align:right}
 
   /* анонсы */
-  .tint{background:var(--paper-2)}
-  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-  .evs{margin-top:40px;border-top:1px solid #cbc2b0}
-  .ev{display:grid;grid-template-columns:170px 1fr auto;gap:32px;align-items:baseline;padding:30px 0;border-bottom:1px solid #cbc2b0}
-  .ev .d{display:flex;align-items:baseline;gap:10px;color:var(--muted-l);font-size:15px}
-  .ev .d b{font-size:52px;line-height:1;color:var(--ink)}
-  .ev h3{font-size:25px;margin-bottom:8px}
-  .ev p,.ev .kind{color:var(--muted-l)}
-  .ev .kind{font-size:14px}
+  .evs{margin-top:36px;border-top:1px solid var(--line)}
+  .ev{display:grid;grid-template-columns:190px 1fr auto;gap:32px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line)}
+  .ev .d{display:flex;align-items:baseline;gap:12px;color:var(--muted)}
+  .ev .d b{font:600 68px/1 var(--display);font-feature-settings:"lnum";color:var(--gold)}
+  .ev h3{font-size:34px;margin-bottom:8px}
+  .ev .kind{color:var(--muted);font-size:15px}
 
   /* кухня и бар */
-  .club{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+  .club{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
   .club .shot{aspect-ratio:5/4}
   .club .shot img{object-position:50% 30%}
-  .club dl{margin-top:30px}
-  .club dl div{padding:20px 0;border-top:1px solid var(--line-l)}
-  .club dt{font-weight:700;font-size:17px;margin-bottom:2px}
-  .club dd{color:var(--muted-l)}
+  .club dl{margin-top:28px}
+  .club dl div{padding:20px 0;border-top:1px solid var(--line)}
+  .club dt{font-weight:700;font-size:17px;color:var(--cream);margin-bottom:2px}
 
   /* фото */
-  .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:max(24px,calc((100vw - 1240px)/2));padding:40px 24px 6px max(24px,calc((100vw - 1240px)/2));scrollbar-width:none}
+  .strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);padding:36px 24px 6px var(--pad);scrollbar-width:none}
   .strip::-webkit-scrollbar,.coach-track::-webkit-scrollbar,.lb-track::-webkit-scrollbar{display:none}
-  .strip .shot{flex:0 0 auto;width:auto;height:min(540px,108vw);aspect-ratio:3/4;scroll-snap-align:start;background:var(--ink-2)}
+  .strip .shot{flex:0 0 auto;width:auto;height:min(540px,108vw);aspect-ratio:3/4;scroll-snap-align:start}
   .strip .shot img{transition:transform .8s var(--ease)}
   .strip .shot:hover img{transform:scale(1.03)}
-  .arrows{display:flex;gap:8px;flex:none}
-  .arrows button{width:48px;height:48px;border-radius:var(--r);border:1px solid currentColor;display:grid;place-items:center;transition:background-color .2s,color .2s}
-  .arrows button:hover{background:var(--ink);color:var(--paper)}
-  .dark .arrows button{border-color:#56605c}
-  .dark .arrows button:hover{background:var(--paper);color:var(--ink)}
-  .arrows svg,.lb-ui svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .arrows{display:flex;gap:12px;flex:none}
 
   /* просмотр фото */
-  #lb{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#0b0e0d;color:var(--text-d)}
+  dialog{border:0;color:var(--text)}
   dialog[open]{animation:fade .25s}
   @keyframes fade{from{opacity:0}}
+  #lb{width:100vw;height:100dvh;max-width:none;max-height:none;background:#050b09}
   .lb-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
   .lb-track figure{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:64px 12px}
   .lb-track img{max-width:100%;max-height:calc(100dvh - 128px);object-fit:contain}
-  .lb-ui button{position:absolute;z-index:2;width:48px;height:48px;display:grid;place-items:center;border-radius:var(--r);background:rgba(27,32,31,.8)}
-  .lb-ui button:hover{background:var(--felt-dark)}
+  .lb-ui button{position:absolute;z-index:2;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:rgba(16,35,30,.85);color:var(--cream)}
+  .lb-ui button:hover{color:var(--gold)}
+  .lb-ui svg,#book .x svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
   .lb-close{top:10px;right:12px}
   .lb-prev{left:12px;top:50%;margin-top:-24px}
   .lb-next{right:12px;top:50%;margin-top:-24px}
-  .lb-count{position:absolute;left:24px;top:22px;font-size:14px;color:var(--muted-d)}
+  .lb-count{position:absolute;left:24px;top:22px;font-size:15px;color:var(--muted)}
 
   /* окно с номером телефона */
-  #book{margin:auto;width:min(460px,calc(100vw - 32px));border:0;border-radius:var(--r);background:var(--paper);color:var(--ink);padding:36px 36px 32px}
-  #book::backdrop{background:rgba(8,11,10,.72)}
-  #book h2{font-size:clamp(25px,6.6vw,30px);padding-right:44px}
-  #book p{color:var(--muted-l);margin-top:12px;text-wrap:balance}
-  #book .tel{display:block;font-size:clamp(30px,8.4vw,38px);line-height:1.2;margin:22px 0 26px;white-space:nowrap}
+  #book{margin:auto;width:min(480px,calc(100vw - 32px));border:1px solid var(--line);border-radius:var(--r-ph);background:var(--bg-2);padding:36px 36px 34px}
+  #book::backdrop{background:rgba(4,9,7,.78)}
+  #book h2{font-size:clamp(32px,8vw,40px);padding-right:44px}
+  #book p{margin-top:12px;text-wrap:balance}
+  #book .tel{display:block;font-size:clamp(27px,7.6vw,36px);line-height:1.2;margin:22px 0 26px;white-space:nowrap}
   #book .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  #book .acts .btn{padding:0 12px}
-  #book .x{position:absolute;top:24px;right:20px;width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r)}
-  #book .x:hover{background:var(--paper-2)}
-  #book .x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
-  #book :focus-visible{outline-color:var(--felt)}
-  @media (max-width:520px){#book{padding:28px 22px 24px}#book .x{top:16px;right:10px}}
+  #book .acts .btn{height:54px;padding:0 10px;font-size:15px}
+  #book .x{position:absolute;top:26px;right:20px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--cream)}
+  #book .x:hover{color:var(--gold)}
 
   /* тренеры */
-  .coach-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:40px}
-  .coach{background:var(--paper);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;scroll-snap-align:start}
-  .coach .ph{aspect-ratio:5/4;background:#d3ddd6;display:grid;place-items:end center}
-  .coach .ph svg{width:50%;fill:#b3c5bb}
-  .coach-body{padding:24px;display:flex;flex-direction:column;flex:1}
-  .coach .role{font-size:14px;color:var(--felt-dark);font-weight:600}
-  .coach h3{font-size:24px;margin:6px 0 10px}
-  .coach p{font-size:15px;color:var(--muted-l)}
-  .coach .skills{color:var(--ink);font-size:14px;margin:12px 0 22px}
+  .coach-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/3);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:36px}
+  .coach{background:var(--bg);border-radius:var(--r-ph);overflow:hidden;display:flex;flex-direction:column;scroll-snap-align:start}
+  .coach .ph{aspect-ratio:5/4;background:var(--bg-3);display:grid;place-items:end center}
+  .coach .ph svg{width:50%;fill:#28483f}
+  .coach-body{padding:26px;display:flex;flex-direction:column;flex:1}
+  .coach .role{font-size:15px;color:var(--gold);font-weight:600}
+  .coach h3{font-size:32px;margin:6px 0 12px}
+  .coach .skills{color:var(--cream);font-size:15px;margin:12px 0 24px}
   .cbtns{display:grid;gap:8px;margin-top:auto}
-  .cbtns .call{height:46px}
+  .cbtns .call{height:50px;font-size:16px}
   .cbtns .msg{display:flex;flex-wrap:wrap;gap:8px}
-  .cbtns .msg a{flex:1 1 92px;height:42px;border-radius:var(--r);border:1px solid var(--line-l);display:grid;place-items:center;font-size:14px;font-weight:600;transition:border-color .2s,color .2s}
-  .cbtns .msg a:hover{border-color:var(--felt);color:var(--felt-dark)}
+  .cbtns .msg a{flex:1 1 92px;height:44px;border-radius:var(--r);border:1px solid #475850;display:grid;place-items:center;font-size:15px;font-weight:600;color:var(--cream);transition:border-color .2s,color .2s}
+  .cbtns .msg a:hover{border-color:var(--gold);color:var(--gold)}
 
   /* отзывы */
-  .reviews{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px)}
+  .reviews{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
   .rleft{display:flex;flex-direction:column}
   .rbtns{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 40px}
+  .rbtns .btn{height:56px;padding:0 26px;font-size:16px}
   .rleft .shot{flex:1 1 0;min-height:240px}
   .rleft .shot img{object-position:50% 62%}
-  .ywidget{background:#fff;border-radius:var(--r);border:1px solid var(--line-l);height:660px;overflow:hidden}
+  .ywidget{background:#fff;border-radius:var(--r-ph);height:660px;overflow:hidden;color-scheme:light}
   .ywidget iframe{width:100%;height:100%;border:0;display:block}
 
   /* контакты */
   .contacts{padding:0;display:grid;grid-template-columns:1fr 1fr}
-  .cinfo{padding:clamp(56px,7vw,96px) 56px clamp(56px,7vw,96px) max(24px,calc((100vw - 1240px)/2))}
-  .cinfo dl{display:grid;gap:24px;margin:34px 0 38px}
-  .cinfo dt{font-size:14px;color:var(--muted-d);margin-bottom:2px}
-  .cinfo dd{font-size:18px}
-  .cinfo dd.num{font-size:34px;line-height:1.2}
-  .map iframe{display:block;width:100%;height:100%;min-height:460px;border:0}
-  footer{background:var(--ink);color:var(--muted-d);font-size:14px;border-top:1px solid var(--line-d);padding:28px 0}
+  .cinfo{padding:clamp(56px,7vw,96px) 56px clamp(56px,7vw,96px) var(--pad)}
+  .cinfo dl{display:grid;gap:22px;margin:32px 0 38px}
+  .cinfo dt{font-size:15px;color:var(--muted);margin-bottom:2px}
+  .cinfo dd{font-size:18px;color:var(--cream)}
+  .cinfo dd.num{font-size:32px;line-height:1.2}
+  .map iframe{display:block;width:100%;height:100%;min-height:460px;border:0;color-scheme:light}
+  footer{color:var(--muted);font-size:15px;padding:28px 0}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
   .mbar{display:none}
 
-  @media (max-width:1080px){nav{gap:18px;font-size:13px}.hero-text{padding-right:36px}}
+  @media (max-width:1280px){
+    nav{font-size:15px}.h-tel{font-size:17px}.logo-svg{height:64px}
+    .facts .wrap>div{gap:16px;padding-left:20px;margin:40px 0}
+    .facts .i{width:38px;height:38px}.facts b{font-size:21px}.facts span{font-size:14px}
+    .halls{gap:24px}
+  }
+  @media (max-width:1080px){nav{gap:14px;font-size:14px}.h-tel .i{display:none}.facts .wrap{grid-template-columns:1fr 1fr;gap:0 24px;padding:18px 0}.facts .wrap>div{margin:14px 0}.facts .wrap>div:nth-child(odd){border:0;padding-left:4px}}
   @media (max-width:960px){
-    :root{--head:68px}
-    .wrap{width:calc(100% - 40px)}
-    nav,.h-cta{display:none}
-    .logo-svg{height:54px}
-    .hero,.price-grid,.club,.reviews,.contacts{grid-template-columns:minmax(0,1fr)}
-    .hero{min-height:0}
-    .hero-img{order:-1;height:min(46svh,120vw)}
-    .hero-text{padding:30px 20px 40px}
-    .since{margin-bottom:14px}
-    .hero-text>p:not(.since){font-size:17px;margin:18px 0 26px}
-    .facts .wrap{grid-template-columns:1fr 1fr}
-    .facts .wrap>div,.facts .wrap>div+div{padding:20px 12px 20px 0}
-    .facts .wrap>div:nth-child(even){padding-left:20px}
-    .facts .wrap>div:nth-child(odd){border-left:0}
-    .facts .wrap>div:nth-child(n+3){border-top:1px solid var(--line-d)}
-    .facts b{font-size:28px}
-    .wide{aspect-ratio:4/3}
-    .pair{gap:10px}.pair .shot{aspect-ratio:3/4}
-    .hall-cap{grid-template-columns:minmax(0,1fr);margin-top:16px}
+    :root{--head:72px;--pad:20px}
+    nav,.h-tel{display:none}
+    .logo-svg{height:56px}
+    .hero{display:block;min-height:0}
+    .slides{position:relative;inset:auto;width:100%;height:min(50svh,110vw)}
+    .slides::after{background:linear-gradient(0deg,var(--bg) 0,rgba(9,20,17,.35) 26%,transparent 48%)}
+    .hero-text{padding:0 0 40px;margin-top:-34px;width:auto}
+    .since{font-size:13px;gap:12px}.since::before{width:28px}
+    .hero h1{font-size:clamp(44px,13vw,76px);margin:14px 0 14px}
+    .hero-text>p:not(.since){font-size:17px;line-height:1.6}
+    .hero-text br{display:none}
+    .hero h1 br{display:inline}
+    .hero-actions{margin-top:26px;gap:10px}
+    .hero-actions .btn{height:58px;font-size:16px;padding:0 20px;gap:10px;flex:1 1 auto}
+    .pager{top:calc(min(50svh,110vw) - 100px);bottom:auto;right:20px;gap:10px}
+    .pager .cur,.pager .all,.pager .bar{display:none}
+    .price-grid,.club,.reviews,.contacts{grid-template-columns:minmax(0,1fr)}
+    .halls{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:26px}
+    .halls .shot{aspect-ratio:4/3}
+    .hall-t{margin:18px 0 8px}
     .price-ph{min-height:0;aspect-ratio:3/2}
-    .price-ph img{object-position:50% 76%}
-    .tabs{gap:24px;margin-top:22px}.tabs button{font-size:15px}
-    .evs,.coach-track{margin-top:28px}
-    .ev{grid-template-columns:72px minmax(0,1fr);gap:6px 16px;padding:24px 0}
-    .ev .d{display:block;font-size:14px}.ev .d b{display:block;font-size:42px}
+    .price-ph img{object-position:50% 66%}
+    .tabs{gap:24px;margin-top:20px}.tabs button{font-size:16px}
+    .evs,.coach-track{margin-top:26px}
+    .ev{grid-template-columns:76px minmax(0,1fr);gap:6px 16px;padding:24px 0}
+    .ev .d{display:block;font-size:14px}.ev .d b{display:block;font-size:54px}
     .ev .kind{grid-column:2}
-    .ev h3{font-size:22px}
+    .ev h3{font-size:29px}
     .club .shot{aspect-ratio:4/3}
-    .strip{padding:28px 20px 4px;scroll-padding-left:20px;gap:10px}
+    .strip{padding:26px 20px 4px;gap:10px}
     .strip .shot{height:104vw;max-height:540px}
     .coach-track{grid-auto-columns:82vw;gap:12px;margin-right:-20px;padding-right:20px}
     .arrows{display:none}
     .rleft .shot{display:none}.rbtns{margin-bottom:0}.ywidget{height:560px}
-    .cinfo{padding:52px 20px}
-    .cinfo dd.num{font-size:29px}
+    .cinfo{padding:56px 20px}
+    .cinfo dd.num{font-size:28px}
     .map iframe{min-height:340px}
     .lb-prev,.lb-next{display:none!important}
     body{padding-bottom:75px}
-    .mbar{display:flex;gap:10px;position:fixed;inset:auto 0 0;z-index:30;padding:10px 12px 12px;background:var(--paper);border-top:1px solid var(--line-l)}
-    .mbar a{flex:1;height:52px}
+    .mbar{display:flex;gap:10px;position:fixed;inset:auto 0 0;z-index:30;padding:10px 12px 12px;background:var(--bg);border-top:1px solid var(--line)}
+    .mbar a{flex:1;height:52px;font-size:16px}
+  }
+  @media (max-width:560px){
+    .facts .wrap{gap:0 10px}
+    .facts .wrap>div{gap:12px;align-items:flex-start;min-height:0}
+    .facts .wrap>div:nth-child(even){padding-left:14px}
+    .facts .i{width:26px;height:26px;margin-top:2px;stroke-width:1.4}
+    .facts b{font-size:18px}.facts span{font-size:13px}
+    #book{padding:28px 20px 24px}#book .x{top:18px;right:8px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -303,55 +325,55 @@
     <ellipse cx="528" cy="58" rx="56" ry="10" fill="#202020" stroke="#000" stroke-width="1.5"/>
   </g>
 </svg></a>
-    <nav><a href="#halls">Залы</a><a href="#prices">Цены</a><a href="#events">Турниры</a><a href="#gallery">Фото</a><a href="#coaches">Обучение</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
-    <div class="h-cta"><span class="hours">Ежедневно 11:00–06:00</span><a class="btn btn-felt" href="tel:+74955282341">+7 (495) 528-23-41</a></div>
+    <nav><a href="#halls">Залы</a><a href="#prices">Цены</a><a href="#events">Турниры</a><a href="#gallery">Галерея</a><a href="#coaches">Обучение</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+    <a class="h-tel" href="tel:+74955282341"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5 9 3l2 4.5-2 1.6a11 11 0 0 0 5.9 5.9l1.6-2 4.5 2-.5 2.500A3.5 3.5 0 0 1 17 20.5 13.5 13.5 0 0 1 3.5 7 3.5 3.5 0 0 1 6.5 3.500z"/></svg>+7 (495) 528-23-41</a>
   </div>
 </header>
 
 <main id="top">
-<section class="hero dark">
+<section class="hero" aria-label="Бильярдный клуб «Луидор»">
+  <div class="slides">
+    <img class="on" fetchpriority="high" src="img/big-hall-1080.webp" srcset="img/big-hall-640.webp 640w, img/big-hall-1080.webp 1080w" sizes="(max-width:960px) 100vw, 70vw" style="object-position:50% 62%" alt="Большой зал, столы для русского бильярда">
+    <img loading="lazy" src="img/big-pool-1080.webp" srcset="img/big-pool-640.webp 640w, img/big-pool-1080.webp 1080w" sizes="(max-width:960px) 100vw, 70vw" style="object-position:50% 60%" alt="Большой зал, столы для американского пула" aria-hidden="true">
+    <img loading="lazy" src="img/pro-lounge-1080.webp" srcset="img/pro-lounge-640.webp 640w, img/pro-lounge-1080.webp 1080w" sizes="(max-width:960px) 100vw, 70vw" style="object-position:50% 52%" alt="Столы и светлые кресла" aria-hidden="true">
+    <img loading="lazy" src="img/bar-1080.webp" srcset="img/bar-640.webp 640w, img/bar-1080.webp 1024w" sizes="(max-width:960px) 100vw, 70vw" style="object-position:50% 44%" alt="Барная стойка и стойка с киями" aria-hidden="true">
+  </div>
   <div class="hero-text">
-    <p class="since">Бильярдный клуб «Луидор», с 1997 года</p>
-    <h1>Русский бильярд и пул в Реутове</h1>
-    <p>Большой зал, зал для профи и VIP-зона. Кухня и бар. Ежедневно с 11:00 до 06:00.</p>
+    <p class="since">Бильярдный клуб с 1997 года</p>
+    <h1><span>Русский бильярд</span><br><span>и пул <em>в Реутове</em></span></h1>
+    <p>Большой зал, зал для профи и VIP-зона.<br> Кухня, бар и спортивные трансляции.</p>
     <div class="hero-actions">
-      <a class="btn btn-felt" href="tel:+74955282341" data-book aria-haspopup="dialog">Забронировать стол</a>
-      <a class="btn btn-line" href="#prices">Цены</a>
+      <a class="btn btn-gold" href="tel:+74955282341" data-book aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>Забронировать стол</a>
+      <a class="btn btn-line" href="#prices">Смотреть цены<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
     </div>
   </div>
-  <div class="hero-img"><img src="img/big-hall-1080.webp" srcset="img/big-hall-640.webp 640w, img/big-hall-1080.webp 1080w" sizes="(max-width:960px) 100vw, 50vw" alt="Большой зал: столы для русского бильярда под зелёными лампами" fetchpriority="high"></div>
+  <div class="pager"><span class="cur">01</span><span class="bar"><i></i></span><span class="all">04</span><button type="button" class="round" data-slide="-1" aria-label="Предыдущее фото"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button type="button" class="round" data-slide="1" aria-label="Следующее фото"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div>
 </section>
 
-<section class="facts dark" aria-label="Коротко о клубе">
+<section class="facts alt" aria-label="Коротко о клубе">
   <div class="wrap">
-    <div><b class="num">13</b><span>столов для русского бильярда</span></div>
-    <div><b class="num">2</b><span>стола для американского пула</span></div>
-    <div><b class="num">от 350 ₽</b><span>за час игры на одном столе</span></div>
-    <div><b class="num">до 06:00</b><span>каждый день, без выходных</span></div>
+    <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M12 6v6.300l4 2.2"/></svg><p><b class="num">11:00 – 06:00</b><span>Ежедневно</span></p></div>
+    <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="14.5" r="7.5"/><circle cx="8.5" cy="14.5" r="3.8"/><circle cx="8.5" cy="13.5" r=".95"/><circle cx="8.5" cy="15.6" r="1.150"/><path d="M7.3 6.500a5 5 0 0 1 9.3.4M14.2 8a5 5 0 1 1 2.2 9.4"/></svg><p><b class="num">15 столов</b><span>13 — русский бильярд, 2 — пул</span></p></div>
+    <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="15.5" cy="5" rx="7" ry="3"/><path d="M8.5 5v3.200M22.5 5v12c0 1.5-2.5 2.8-6 3M22.5 9c0 1.5-2.4 2.7-5.7 3M22.5 13c0 1.5-2.4 2.7-5.7 3"/><ellipse cx="8" cy="11.5" rx="6.5" ry="2.8"/><path d="M1.5 11.500v8c0 1.6 2.9 2.8 6.5 2.800s6.5-1.2 6.5-2.800v-8M1.5 15.500c0 1.6 2.9 2.8 6.5 2.800s6.5-1.2 6.5-2.8"/></svg><p><b class="num">от 350 ₽</b><span>За час игры</span></p></div>
+    <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 23c-5-5.8-8-9.5-8-13.500a8 8 0 0 1 16 0c0 4-3 7.7-8 13.500z"/><circle cx="12" cy="9.5" r="3"/></svg><p><b class="num">г. Реутов</b><span>ул. Ашхабадская, 2</span></p></div>
   </div>
 </section>
 
 <section id="halls">
   <div class="wrap">
-    <h2>Залы клуба</h2>
-    <div class="hall">
-      <button type="button" class="shot wide drift" data-photo="big-pool" aria-label="Открыть фото: Столы для американского пула в большом зале"><img src="img/big-pool-1080.webp" srcset="img/big-pool-640.webp 640w, img/big-pool-1080.webp 1080w" sizes="(max-width:960px) 100vw, 1240px" alt="Столы для американского пула в большом зале" loading="lazy"></button>
-      <div class="hall-cap rv"><h3>Большой зал<span>10 столов</span></h3><p>8 столов для русского бильярда и 2 для американского пула. <span class="nb">TV-зона</span> с проектором.</p></div>
-    </div>
-    <div class="hall">
-      <div class="pair"><button type="button" class="shot drift" data-photo="pro-table-5" aria-label="Открыть фото: Стол № 5 в зале для профи"><img src="img/pro-table-5-1080.webp" srcset="img/pro-table-5-640.webp 640w, img/pro-table-5-1080.webp 1080w" sizes="50vw" alt="Стол № 5 в зале для профи" loading="lazy"></button><button type="button" class="shot drift" data-photo="pro-table-3" aria-label="Открыть фото: Стол № 3 в зале для профи"><img src="img/pro-table-3-1080.webp" srcset="img/pro-table-3-640.webp 640w, img/pro-table-3-1080.webp 1080w" sizes="50vw" alt="Стол № 3 в зале для профи" loading="lazy"></button></div>
-      <div class="hall-cap rv"><h3>Зал для профи<span>4 стола</span></h3><p>Отдельный зал для игроков с опытом, 4 стола для русского бильярда.</p></div>
-    </div>
-    <div class="hall text">
-      <div class="hall-cap rv"><h3>VIP-зона<span>1 стол</span></h3><p>Стол в отдельной зоне, вашей игре никто не помешает.</p></div>
+    <div class="sec-head"><h2>Залы клуба</h2><a class="more" href="#gallery">Все фотографии<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+    <div class="halls">
+      <article><button type="button" class="shot drift" data-photo="big-hall" aria-label="Открыть фото: Большой зал"><img src="img/big-hall-1080.webp" srcset="img/big-hall-640.webp 640w, img/big-hall-1080.webp 1080w" sizes="(max-width:960px) 100vw, 450px" style="object-position:50% 64%" alt="Большой зал" loading="lazy"></button><div class="hall-t"><h3>Большой зал</h3><span>10 столов</span></div><p>8 столов для русского бильярда и 2 для американского пула. <span class="nb">TV-зона</span> с проектором.</p></article>
+      <article><button type="button" class="shot drift" data-photo="pro-table-5" aria-label="Открыть фото: Зал для профи, стол № 5"><img src="img/pro-table-5-1080.webp" srcset="img/pro-table-5-640.webp 640w, img/pro-table-5-1080.webp 1080w" sizes="(max-width:960px) 100vw, 450px" style="object-position:50% 52%" alt="Зал для профи, стол № 5" loading="lazy"></button><div class="hall-t"><h3>Зал для профи</h3><span>4 стола</span></div><p>Отдельный зал для игроков с опытом, 4 стола для русского бильярда.</p></article>
+      <article><button type="button" class="shot drift" data-photo="big-symmetry" aria-label="Открыть фото: Пирамида на столе для русского бильярда"><img src="img/big-symmetry-1080.webp" srcset="img/big-symmetry-640.webp 640w, img/big-symmetry-1080.webp 1080w" sizes="(max-width:960px) 100vw, 450px" style="object-position:50% 100%;scale:1.7;transform-origin:48% 82%" alt="Пирамида на столе для русского бильярда" loading="lazy"></button><div class="hall-t"><h3>VIP-зона</h3><span>1 стол</span></div><p>Стол в отдельной зоне, вашей игре никто не помешает.</p></article>
     </div>
   </div>
 </section>
 
-<section id="prices" class="dark">
+<section id="prices" class="alt">
   <div class="wrap price-grid">
     <div class="price-ph" aria-hidden="true">
-      <img src="img/big-symmetry-1080.webp" srcset="img/big-symmetry-640.webp 640w, img/big-symmetry-1080.webp 1080w" sizes="(max-width:960px) 100vw, 40vw" alt="" class="on" data-t="ru" loading="lazy">
+      <img src="img/big-oak-1080.webp" srcset="img/big-oak-640.webp 640w, img/big-oak-1080.webp 1080w" sizes="(max-width:960px) 100vw, 40vw" alt="" class="on" data-t="ru" loading="lazy">
       <img src="img/big-pool-1080.webp" srcset="img/big-pool-640.webp 640w, img/big-pool-1080.webp 1080w" sizes="(max-width:960px) 100vw, 40vw" alt="" data-t="pool" loading="lazy">
     </div>
     <div>
@@ -386,17 +408,17 @@
   </div>
 </section>
 
-<section id="events" class="tint">
+<section id="events">
   <div class="wrap">
-    <div class="sec-head"><h2>Турниры и события</h2><a class="btn btn-line" href="#events">Все анонсы</a></div>
+    <div class="sec-head"><h2>Турниры и события</h2><a class="more" href="#events">Все анонсы<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
     <div class="evs">
-      <div class="ev rv"><div class="d"><b class="num">19</b>дек, сб</div><div><h3>Турнир по свободной пирамиде</h3><p>Начало в 12:00, регистрация до 11:30. Взнос 1 000 ₽. Запись по телефону.</p></div><span class="kind">Турнир, пример</span></div>
-      <div class="ev rv"><div class="d"><b class="num">31</b>дек, чт</div><div><h3>Новогодняя ночь</h3><p>Работаем до 06:00. Столы на новогоднюю ночь лучше бронировать заранее.</p></div><span class="kind">Событие, пример</span></div>
+      <div class="ev rv"><div class="d"><b>19</b>дек, сб</div><div><h3>Турнир по свободной пирамиде</h3><p>Начало в 12:00, регистрация до 11:30. Взнос 1 000 ₽. Запись по телефону.</p></div><span class="kind">Турнир, пример</span></div>
+      <div class="ev rv"><div class="d"><b>31</b>дек, чт</div><div><h3>Новогодняя ночь</h3><p>Работаем до 06:00. Столы на новогоднюю ночь лучше бронировать заранее.</p></div><span class="kind">Событие, пример</span></div>
     </div>
   </div>
 </section>
 
-<section>
+<section class="alt">
   <div class="wrap club">
     <button type="button" class="shot drift" data-photo="bar" aria-label="Открыть фото: Барная стойка, стойка с киями и телевизор"><img src="img/bar-1080.webp" srcset="img/bar-640.webp 640w, img/bar-1080.webp 1024w" sizes="(max-width:960px) 100vw, 50vw" alt="Барная стойка, стойка с киями и телевизор" loading="lazy"></button>
     <div>
@@ -411,8 +433,8 @@
   </div>
 </section>
 
-<section id="gallery" class="dark" data-scroller>
-  <div class="wrap sec-head"><h2>Интерьер клуба</h2><div class="arrows"><button type="button" data-dir="-1" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button type="button" data-dir="1" aria-label="Вперёд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div></div>
+<section id="gallery" data-scroller>
+  <div class="wrap sec-head"><h2>Интерьер клуба</h2><div class="arrows"><button type="button" class="round" data-dir="-1" aria-label="Назад"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button type="button" class="round" data-dir="1" aria-label="Вперёд"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div></div>
   <div class="strip" data-track>
     <button type="button" class="shot" data-photo="big-oak" aria-label="Открыть фото: Стол для русского бильярда из светлого дерева"><img src="img/big-oak-1080.webp" srcset="img/big-oak-640.webp 640w, img/big-oak-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Стол для русского бильярда из светлого дерева" loading="lazy"></button>
     <button type="button" class="shot" data-photo="bar" aria-label="Открыть фото: Барная стойка, стойка с киями и телевизор"><img src="img/bar-1080.webp" srcset="img/bar-640.webp 640w, img/bar-1080.webp 1024w" sizes="(max-width:960px) 80vw, 405px" alt="Барная стойка, стойка с киями и телевизор" loading="lazy"></button>
@@ -425,14 +447,14 @@
   </div>
 </section>
 
-<section id="coaches" class="tint">
+<section id="coaches" class="alt">
   <div class="wrap" data-scroller>
-    <div class="sec-head"><div><h2>Тренеры клуба</h2><p class="lead">Индивидуальные занятия для начинающих и игроков с опытом. О времени и стоимости занятий договаривайтесь с тренером напрямую.</p></div><div class="arrows"><button type="button" data-dir="-1" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button type="button" data-dir="1" aria-label="Вперёд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div></div>
+    <div class="sec-head"><div><h2>Тренеры клуба</h2><p class="lead">Индивидуальные занятия для начинающих и игроков с опытом. О времени и стоимости занятий договаривайтесь с тренером напрямую.</p></div><div class="arrows"><button type="button" class="round" data-dir="-1" aria-label="Назад"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button type="button" class="round" data-dir="1" aria-label="Вперёд"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div></div>
     <div class="coach-track" data-track>
-      <article class="coach"><div class="ph"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20"/><path d="M10 100c0-24 18-40 40-40s40 16 40 40z"/></svg></div><div class="coach-body"><span class="role">Русский бильярд · пример</span><h3>Алексей Смирнов</h3><p>Играет с 1995 года, тренирует 12 лет. Занимается с новичками и готовит к турнирам.</p><p class="skills">Мастер спорта, свободная пирамида, комбинированная</p><div class="cbtns"><a class="btn btn-felt call" href="tel:+79000000000">Позвонить</a><div class="msg"><a href="https://t.me/username" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/79000000000" target="_blank" rel="noopener">WhatsApp</a><a href="https://max.ru/" target="_blank" rel="noopener">MAX</a></div></div></div></article>
-      <article class="coach"><div class="ph"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20"/><path d="M10 100c0-24 18-40 40-40s40 16 40 40z"/></svg></div><div class="coach-body"><span class="role">Русский бильярд · пример</span><h3>Ирина Ковалёва</h3><p>Ставит удар и технику с нуля. Занятия для взрослых и детей от 10 лет.</p><p class="skills">КМС, начинающие, дети от 10 лет</p><div class="cbtns"><a class="btn btn-felt call" href="tel:+79000000000">Позвонить</a><div class="msg"><a href="https://t.me/username" target="_blank" rel="noopener">Telegram</a><a href="https://max.ru/" target="_blank" rel="noopener">MAX</a></div></div></div></article>
-      <article class="coach"><div class="ph"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20"/><path d="M10 100c0-24 18-40 40-40s40 16 40 40z"/></svg></div><div class="coach-body"><span class="role">Американский пул · пример</span><h3>Дмитрий Орлов</h3><p>Пул: восьмёрка, девятка, десятка. Разбор ошибок по видео.</p><p class="skills">Призёр областных турниров, любители</p><div class="cbtns"><a class="btn btn-felt call" href="tel:+79000000000">Позвонить</a><div class="msg"><a href="https://wa.me/79000000000" target="_blank" rel="noopener">WhatsApp</a></div></div></div></article>
-      <article class="coach"><div class="ph"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20"/><path d="M10 100c0-24 18-40 40-40s40 16 40 40z"/></svg></div><div class="coach-body"><span class="role">Русский бильярд · пример</span><h3>Сергей Волков</h3><p>Тренирует игроков среднего уровня: тактика, отыгрыш, подготовка к рейтинговым турнирам.</p><p class="skills">КМС, тактика</p><div class="cbtns"><a class="btn btn-felt call" href="tel:+79000000000">Позвонить</a><div class="msg"><a href="https://t.me/username" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/79000000000" target="_blank" rel="noopener">WhatsApp</a></div></div></div></article>
+      <article class="coach"><div class="ph"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20"/><path d="M10 100c0-24 18-40 40-40s40 16 40 40z"/></svg></div><div class="coach-body"><span class="role">Русский бильярд · пример</span><h3>Алексей Смирнов</h3><p>Играет с 1995 года, тренирует 12 лет. Занимается с новичками и готовит к турнирам.</p><p class="skills">Мастер спорта, свободная пирамида, комбинированная</p><div class="cbtns"><a class="btn btn-gold call" href="tel:+79000000000">Позвонить</a><div class="msg"><a href="https://t.me/username" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/79000000000" target="_blank" rel="noopener">WhatsApp</a><a href="https://max.ru/" target="_blank" rel="noopener">MAX</a></div></div></div></article>
+      <article class="coach"><div class="ph"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20"/><path d="M10 100c0-24 18-40 40-40s40 16 40 40z"/></svg></div><div class="coach-body"><span class="role">Русский бильярд · пример</span><h3>Ирина Ковалёва</h3><p>Ставит удар и технику с нуля. Занятия для взрослых и детей от 10 лет.</p><p class="skills">КМС, начинающие, дети от 10 лет</p><div class="cbtns"><a class="btn btn-gold call" href="tel:+79000000000">Позвонить</a><div class="msg"><a href="https://t.me/username" target="_blank" rel="noopener">Telegram</a><a href="https://max.ru/" target="_blank" rel="noopener">MAX</a></div></div></div></article>
+      <article class="coach"><div class="ph"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20"/><path d="M10 100c0-24 18-40 40-40s40 16 40 40z"/></svg></div><div class="coach-body"><span class="role">Американский пул · пример</span><h3>Дмитрий Орлов</h3><p>Пул: восьмёрка, девятка, десятка. Разбор ошибок по видео.</p><p class="skills">Призёр областных турниров, любители</p><div class="cbtns"><a class="btn btn-gold call" href="tel:+79000000000">Позвонить</a><div class="msg"><a href="https://wa.me/79000000000" target="_blank" rel="noopener">WhatsApp</a></div></div></div></article>
+      <article class="coach"><div class="ph"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20"/><path d="M10 100c0-24 18-40 40-40s40 16 40 40z"/></svg></div><div class="coach-body"><span class="role">Русский бильярд · пример</span><h3>Сергей Волков</h3><p>Тренирует игроков среднего уровня: тактика, отыгрыш, подготовка к рейтинговым турнирам.</p><p class="skills">КМС, тактика</p><div class="cbtns"><a class="btn btn-gold call" href="tel:+79000000000">Позвонить</a><div class="msg"><a href="https://t.me/username" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/79000000000" target="_blank" rel="noopener">WhatsApp</a></div></div></div></article>
     </div>
   </div>
 </section>
@@ -443,7 +465,7 @@
       <h2>Отзывы гостей</h2>
       <p class="lead">Отзывы о клубе с Яндекс Карт. Оставить свой отзыв можно там же.</p>
       <div class="rbtns">
-        <a class="btn btn-felt" href="https://yandex.ru/maps/org/luidor/1067853514/reviews/" target="_blank" rel="noopener">Оставить отзыв</a>
+        <a class="btn btn-gold" href="https://yandex.ru/maps/org/luidor/1067853514/reviews/" target="_blank" rel="noopener">Оставить отзыв</a>
         <a class="btn btn-line" href="https://yandex.ru/maps/org/luidor/1067853514/reviews/" target="_blank" rel="noopener">Все отзывы</a>
       </div>
       <button type="button" class="shot" data-photo="pro-lounge" aria-label="Открыть фото: Столы и светлые кресла в зале"><img src="img/pro-lounge-1080.webp" srcset="img/pro-lounge-640.webp 640w, img/pro-lounge-1080.webp 1080w" sizes="40vw" alt="Столы и светлые кресла в зале" loading="lazy"></button>
@@ -452,7 +474,7 @@
   </div>
 </section>
 
-<section id="contacts" class="contacts dark">
+<section id="contacts" class="contacts alt">
   <div class="cinfo">
     <h2>Как нас найти</h2>
     <dl>
@@ -460,7 +482,7 @@
       <div><dt>Адрес</dt><dd>Московская область, г. Реутов,<br>ул. Ашхабадская, д. 2, этаж 2</dd></div>
       <div><dt>Режим работы</dt><dd>Ежедневно с 11:00 до 06:00</dd></div>
     </dl>
-    <a class="btn btn-felt" href="https://yandex.ru/maps/org/luidor/1067853514/" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+    <a class="btn btn-gold" href="https://yandex.ru/maps/org/luidor/1067853514/" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
   </div>
   <div class="map"><iframe src="https://yandex.ru/map-widget/v1/?ll=37.862728%2C55.753852&z=17&pt=37.862728%2C55.753852%2Cpm2gnl" title="Бильярдный клуб «Луидор» на карте" loading="lazy" allowfullscreen></iframe></div>
 </section>
@@ -468,13 +490,13 @@
 
 <footer><div class="wrap"><span>© 1997–2026 Бильярдный клуб «Луидор», г. Реутов</span><span>luidor-club.ru</span></div></footer>
 
-<div class="mbar"><a class="btn btn-felt" href="tel:+74955282341">Позвонить</a><a class="btn btn-line" href="https://yandex.ru/maps/org/luidor/1067853514/" target="_blank" rel="noopener">Маршрут</a></div>
+<div class="mbar"><a class="btn btn-gold" href="tel:+74955282341">Позвонить</a><a class="btn btn-line" href="https://yandex.ru/maps/org/luidor/1067853514/" target="_blank" rel="noopener">Маршрут</a></div>
 
 <dialog id="book" aria-labelledby="book-h">
   <h2 id="book-h">Забронировать стол</h2>
   <p>Бронирование по телефону, ежедневно с 11:00 до 06:00.</p>
   <a class="num tel" href="tel:+74955282341">+7 (495) 528-23-41</a>
-  <div class="acts"><a class="btn btn-felt" href="tel:+74955282341">Позвонить</a><button type="button" class="btn btn-line" data-copy="+74955282341" aria-live="polite">Скопировать номер</button></div>
+  <div class="acts"><a class="btn btn-gold" href="tel:+74955282341">Позвонить</a><button type="button" class="btn btn-line" data-copy="+74955282341" aria-live="polite">Скопировать номер</button></div>
   <button type="button" class="x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 </dialog>
 
@@ -499,6 +521,18 @@ tabs.forEach((b,i)=>{
   b.onclick=()=>pick(b.dataset.t);
   b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+1)%tabs.length];n.focus();pick(n.dataset.t)}};
 });
+
+// первый экран: фото меняются сами, пока посетитель не нажал стрелку
+const slides=$$('.slides img'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let slide=0,timer;
+const show=n=>{
+  slide=(n+slides.length)%slides.length;
+  slides.forEach((img,i)=>{img.loading='eager';img.classList.toggle('on',i===slide);img.toggleAttribute('aria-hidden',i!==slide);if(i!==slide)img.setAttribute('aria-hidden','true')});
+  document.querySelector('.pager .cur').textContent='0'+(slide+1);
+  document.querySelector('.pager .bar i').style.transform='scaleX('+(slide+1)/slides.length+')';
+};
+$$('[data-slide]').forEach(b=>b.onclick=()=>{clearInterval(timer);show(slide+Number(b.dataset.slide))});
+if(!calm)timer=setInterval(()=>{if(!document.hidden&&!document.querySelector('dialog[open]')&&!document.querySelector('.hero').matches(':hover'))show(slide+1)},7000);
 
 // ленты фото и тренеров
 $$('[data-scroller]').forEach(s=>{
