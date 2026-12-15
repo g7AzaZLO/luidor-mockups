@@ -109,7 +109,7 @@
 
   /* залы */
   .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 32px;flex-wrap:wrap}
-  .halls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:36px}
+  .halls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:40px;margin-top:36px}
   .halls .shot{aspect-ratio:449/325}
   .hall-t{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:24px 0 12px}
   .hall-t h3{font-size:clamp(32px,2.7vw,42px)}
@@ -341,7 +341,7 @@
   <div class="hero-text">
     <p class="since">Бильярдный клуб с 1997 года</p>
     <h1><span>Русский бильярд</span><br><span>и пул <em>в Реутове</em></span></h1>
-    <p>Большой зал, зал для профи и VIP-зона.<br> Кухня, бар и спортивные трансляции.</p>
+    <p>Большой и малый залы.<br> Кухня, бар и спортивные трансляции.</p>
     <div class="hero-actions">
       <a class="btn btn-gold" href="tel:+74955282341" data-book aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>Забронировать стол</a>
       <a class="btn btn-line" href="#prices">Смотреть цены<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
@@ -354,7 +354,7 @@
   <div class="wrap">
     <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M12 6v6.300l4 2.2"/></svg><p><b class="num">11:00 – 06:00</b><span>Ежедневно</span></p></div>
     <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="14.5" r="7.5"/><circle cx="8.5" cy="14.5" r="3.8"/><circle cx="8.5" cy="13.5" r=".95"/><circle cx="8.5" cy="15.6" r="1.150"/><path d="M7.3 6.500a5 5 0 0 1 9.3.4M14.2 8a5 5 0 1 1 2.2 9.4"/></svg><p><b class="num">15 столов</b><span>13 — русский бильярд, 2 — пул</span></p></div>
-    <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="15.5" cy="5" rx="7" ry="3"/><path d="M8.5 5v3.200M22.5 5v12c0 1.5-2.5 2.8-6 3M22.5 9c0 1.5-2.4 2.7-5.7 3M22.5 13c0 1.5-2.4 2.7-5.7 3"/><ellipse cx="8" cy="11.5" rx="6.5" ry="2.8"/><path d="M1.5 11.500v8c0 1.6 2.9 2.8 6.5 2.800s6.5-1.2 6.5-2.800v-8M1.5 15.500c0 1.6 2.9 2.8 6.5 2.800s6.5-1.2 6.5-2.8"/></svg><p><b class="num">от 350 ₽</b><span>За час игры</span></p></div>
+    <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="15.5" cy="5" rx="7" ry="3"/><path d="M8.5 5v3.200M22.5 5v12c0 1.5-2.5 2.8-6 3M22.5 9c0 1.5-2.4 2.7-5.7 3M22.5 13c0 1.5-2.4 2.7-5.7 3"/><ellipse cx="8" cy="11.5" rx="6.5" ry="2.8"/><path d="M1.5 11.500v8c0 1.6 2.9 2.8 6.5 2.800s6.5-1.2 6.5-2.800v-8M1.5 15.500c0 1.6 2.9 2.8 6.5 2.800s6.5-1.2 6.5-2.8"/></svg><p><b class="num">от 650 ₽</b><span>За час игры</span></p></div>
     <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 23c-5-5.8-8-9.5-8-13.500a8 8 0 0 1 16 0c0 4-3 7.7-8 13.500z"/><circle cx="12" cy="9.5" r="3"/></svg><p><b class="num">г. Реутов</b><span>ул. Ашхабадская, 2</span></p></div>
   </div>
 </section>
@@ -363,9 +363,8 @@
   <div class="wrap">
     <div class="sec-head"><h2>Залы клуба</h2><a class="more" href="#gallery">Все фотографии<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
     <div class="halls">
-      <article><button type="button" class="shot drift" data-photo="big-hall" aria-label="Открыть фото: Большой зал"><img src="img/big-hall-1080.webp" srcset="img/big-hall-640.webp 640w, img/big-hall-1080.webp 1080w" sizes="(max-width:960px) 100vw, 450px" style="object-position:50% 64%" alt="Большой зал" loading="lazy"></button><div class="hall-t"><h3>Большой зал</h3><span>10 столов</span></div><p>8 столов для русского бильярда и 2 для американского пула. <span class="nb">TV-зона</span> с проектором.</p></article>
-      <article><button type="button" class="shot drift" data-photo="pro-table-5" aria-label="Открыть фото: Зал для профи, стол № 5"><img src="img/pro-table-5-1080.webp" srcset="img/pro-table-5-640.webp 640w, img/pro-table-5-1080.webp 1080w" sizes="(max-width:960px) 100vw, 450px" style="object-position:50% 52%" alt="Зал для профи, стол № 5" loading="lazy"></button><div class="hall-t"><h3>Зал для профи</h3><span>4 стола</span></div><p>Отдельный зал для игроков с опытом, 4 стола для русского бильярда.</p></article>
-      <article><button type="button" class="shot drift" data-photo="big-symmetry" aria-label="Открыть фото: Пирамида на столе для русского бильярда"><img src="img/big-symmetry-1080.webp" srcset="img/big-symmetry-640.webp 640w, img/big-symmetry-1080.webp 1080w" sizes="(max-width:960px) 100vw, 450px" style="object-position:50% 100%;scale:1.7;transform-origin:48% 82%" alt="Пирамида на столе для русского бильярда" loading="lazy"></button><div class="hall-t"><h3>VIP-зона</h3><span>1 стол</span></div><p>Стол в отдельной зоне, вашей игре никто не помешает.</p></article>
+      <article><button type="button" class="shot drift" data-photo="big-hall" aria-label="Открыть фото: Большой зал"><img src="img/big-hall-1080.webp" srcset="img/big-hall-640.webp 640w, img/big-hall-1080.webp 1080w" sizes="(max-width:960px) 100vw, 450px" style="object-position:50% 64%" alt="Большой зал" loading="lazy"></button><div class="hall-t"><h3>Большой зал</h3><span>11 столов</span></div><p>9 столов для русского бильярда и 2 для американского пула. <span class="nb">TV-зона</span> с проектором.</p></article>
+      <article><button type="button" class="shot drift" data-photo="pro-table-5" aria-label="Открыть фото: Малый зал, стол № 5"><img src="img/pro-table-5-1080.webp" srcset="img/pro-table-5-640.webp 640w, img/pro-table-5-1080.webp 1080w" sizes="(max-width:960px) 100vw, 450px" style="object-position:50% 52%" alt="Малый зал, стол № 5" loading="lazy"></button><div class="hall-t"><h3>Малый зал</h3><span>4 стола</span></div><p>Отдельный зал, 4 стола для русского бильярда.</p></article>
     </div>
   </div>
 </section>
@@ -385,23 +384,25 @@
       <p class="pnote">Стоимость указана за 1 час игры на одном столе.</p>
       <div class="panels">
         <div class="panel on" role="tabpanel" id="p-ru" aria-labelledby="tab-ru" data-t="ru">
-          <div class="pg"><h3>Большой зал</h3><p class="where">Столы 9, 10, 12, 14, 15, 16 · 12 футов</p>
-            <div class="row">Пн–Пт, 11:00–17:00<b class="num">400 ₽</b></div>
-            <div class="row">Пн–Пт, 17:00–06:00<b class="num">500 ₽</b></div>
-            <div class="row">Сб, Вс, праздники<b class="num">500 ₽</b></div></div>
+          <div class="pg"><h3>Большой зал</h3><p class="where">Столы 9, 10, 11, 12, 14, 15, 16 · 12 футов</p>
+            <div class="row">Пн–Вс и праздники, 11:00–02:00<b class="num">700 ₽</b></div>
+            <div class="row">Ночной тариф, 02:00–06:00<b class="num">1 400 ₽</b></div></div>
           <div class="pg"><h3>Большой зал</h3><p class="where">Столы 8, 13 · 12 футов</p>
-            <div class="row">Пн–Вс, 11:00–06:00<b class="num">700 ₽</b></div></div>
-          <div class="pg"><h3>Зал для профи</h3><p class="where">12 футов</p>
-            <div class="row">Столы 2, 3, 5 · Пн–Вс и праздники<b class="num">600 ₽</b></div>
-            <div class="row">Стол 4 · Пн–Вс<b class="num">700 ₽</b></div></div>
-          <div class="extra"><div>Прокат кия<b>150 / 300 ₽</b></div><div><span>Пробковый сбор</span><b>при наличии чека на алкоголь</b></div></div>
+            <div class="row">Пн–Вс и праздники, 11:00–02:00<b class="num">900 ₽</b></div>
+            <div class="row">Ночной тариф, 02:00–06:00<b class="num">1 400 ₽</b></div></div>
+          <div class="pg"><h3>Малый зал</h3><p class="where">Столы 2, 3, 5 · 12 футов</p>
+            <div class="row">Пн–Вс и праздники, 11:00–02:00<b class="num">800 ₽</b></div>
+            <div class="row">Ночной тариф, 02:00–06:00<b class="num">1 400 ₽</b></div></div>
+          <div class="pg"><h3>Малый зал</h3><p class="where">Стол 4 · 12 футов</p>
+            <div class="row">Пн–Вс и праздники, 11:00–02:00<b class="num">900 ₽</b></div>
+            <div class="row">Ночной тариф, 02:00–06:00<b class="num">1 400 ₽</b></div></div>
+          <div class="extra"><div>Прокат кия<b>400 ₽</b></div><div><span>Пробковый сбор</span><b>при наличии чека на алкоголь</b></div></div>
         </div>
         <div class="panel" role="tabpanel" id="p-pool" aria-labelledby="tab-pool" data-t="pool">
           <div class="pg"><h3>Большой зал</h3><p class="where">Столы 6, 7 · 9 футов</p>
-            <div class="row">Пн–Пт, 11:00–17:00<b class="num">350 ₽</b></div>
-            <div class="row">Пн–Пт, 17:00–06:00<b class="num">450 ₽</b></div>
-            <div class="row">Сб, Вс, праздники<b class="num">450 ₽</b></div></div>
-          <div class="extra"><div>Прокат кия<b>150 / 300 ₽</b></div><div><span>Пробковый сбор</span><b>при наличии чека на алкоголь</b></div></div>
+            <div class="row">Пн–Вс и праздники, 11:00–02:00<b class="num">650 ₽</b></div>
+            <div class="row">Ночной тариф, 02:00–06:00<b class="num">1 400 ₽</b></div></div>
+          <div class="extra"><div>Прокат кия<b>400 ₽</b></div><div><span>Пробковый сбор</span><b>при наличии чека на алкоголь</b></div></div>
         </div>
       </div>
     </div>
@@ -436,13 +437,14 @@
 <section id="gallery" data-scroller>
   <div class="wrap sec-head"><h2>Интерьер клуба</h2><div class="arrows"><button type="button" class="round" data-dir="-1" aria-label="Назад"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button type="button" class="round" data-dir="1" aria-label="Вперёд"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div></div>
   <div class="strip" data-track>
+    <button type="button" class="shot" data-photo="big-players" aria-label="Открыть фото: Большой зал, игроки за столами для пула"><img src="img/big-players-1080.webp" srcset="img/big-players-640.webp 640w, img/big-players-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Большой зал, игроки за столами для пула" loading="lazy"></button>
     <button type="button" class="shot" data-photo="big-oak" aria-label="Открыть фото: Стол для русского бильярда из светлого дерева"><img src="img/big-oak-1080.webp" srcset="img/big-oak-640.webp 640w, img/big-oak-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Стол для русского бильярда из светлого дерева" loading="lazy"></button>
     <button type="button" class="shot" data-photo="bar" aria-label="Открыть фото: Барная стойка, стойка с киями и телевизор"><img src="img/bar-1080.webp" srcset="img/bar-640.webp 640w, img/bar-1080.webp 1024w" sizes="(max-width:960px) 80vw, 405px" alt="Барная стойка, стойка с киями и телевизор" loading="lazy"></button>
-    <button type="button" class="shot" data-photo="pro-table-5" aria-label="Открыть фото: Стол № 5 в зале для профи"><img src="img/pro-table-5-1080.webp" srcset="img/pro-table-5-640.webp 640w, img/pro-table-5-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Стол № 5 в зале для профи" loading="lazy"></button>
+    <button type="button" class="shot" data-photo="pro-table-5" aria-label="Открыть фото: Стол № 5 в малом зале"><img src="img/pro-table-5-1080.webp" srcset="img/pro-table-5-640.webp 640w, img/pro-table-5-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Стол № 5 в малом зале" loading="lazy"></button>
     <button type="button" class="shot" data-photo="big-hall" aria-label="Открыть фото: Большой зал: столы для русского бильярда под зелёными лампами"><img src="img/big-hall-1080.webp" srcset="img/big-hall-640.webp 640w, img/big-hall-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Большой зал: столы для русского бильярда под зелёными лампами" loading="lazy"></button>
     <button type="button" class="shot" data-photo="pro-lounge" aria-label="Открыть фото: Столы и светлые кресла в зале"><img src="img/pro-lounge-1080.webp" srcset="img/pro-lounge-640.webp 640w, img/pro-lounge-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Столы и светлые кресла в зале" loading="lazy"></button>
     <button type="button" class="shot" data-photo="big-symmetry" aria-label="Открыть фото: Пирамида на столе для русского бильярда"><img src="img/big-symmetry-1080.webp" srcset="img/big-symmetry-640.webp 640w, img/big-symmetry-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Пирамида на столе для русского бильярда" loading="lazy"></button>
-    <button type="button" class="shot" data-photo="pro-table-3" aria-label="Открыть фото: Стол № 3 в зале для профи"><img src="img/pro-table-3-1080.webp" srcset="img/pro-table-3-640.webp 640w, img/pro-table-3-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Стол № 3 в зале для профи" loading="lazy"></button>
+    <button type="button" class="shot" data-photo="pro-table-3" aria-label="Открыть фото: Стол № 3 в малом зале"><img src="img/pro-table-3-1080.webp" srcset="img/pro-table-3-640.webp 640w, img/pro-table-3-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Стол № 3 в малом зале" loading="lazy"></button>
     <button type="button" class="shot" data-photo="big-pool" aria-label="Открыть фото: Столы для американского пула в большом зале"><img src="img/big-pool-1080.webp" srcset="img/big-pool-640.webp 640w, img/big-pool-1080.webp 1080w" sizes="(max-width:960px) 80vw, 405px" alt="Столы для американского пула в большом зале" loading="lazy"></button>
   </div>
 </section>
